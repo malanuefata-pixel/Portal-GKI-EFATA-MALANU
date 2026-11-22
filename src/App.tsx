@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Check, Download, Lock, Moon, Sun, X } from 'lucide-react';
 import { AdminUser, Hymn, PageId, PortalState } from './types';
 import {
@@ -296,103 +297,113 @@ export default function App() {
           </div>
         )}
 
-        {activePage === 'beranda' && (
-          <HomePage state={state} onNavigate={handleNavigate} />
-        )}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activePage}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: 'easeInOut' }}
+          >
+            {activePage === 'beranda' && (
+              <HomePage state={state} onNavigate={handleNavigate} />
+            )}
 
-        {activePage === 'liturgi' && (
-          <LiturgiPage
-            liturgy={state.liturgy}
-            hymns={mergedHymns}
-            fontScale={fontScale}
-            onChangeFontScale={setFontScale}
-          />
-        )}
+            {activePage === 'liturgi' && (
+              <LiturgiPage
+                liturgy={state.liturgy}
+                hymns={mergedHymns}
+                fontScale={fontScale}
+                onChangeFontScale={setFontScale}
+              />
+            )}
 
-        {activePage === 'jadwal' && <JadwalPage schedules={state.schedules} />}
+            {activePage === 'jadwal' && <JadwalPage schedules={state.schedules} />}
 
-        {activePage === 'warta' && (
-          <WartaPage
-            warta={state.warta}
-            fontScale={fontScale}
-            onChangeFontScale={setFontScale}
-          />
-        )}
+            {activePage === 'warta' && (
+              <WartaPage
+                warta={state.warta}
+                fontScale={fontScale}
+                onChangeFontScale={setFontScale}
+              />
+            )}
 
-        {activePage === 'kidung' && (
-          <KidungPage
-            hymns={mergedHymns}
-            fontScale={fontScale}
-            onChangeFontScale={setFontScale}
-            offlineStatus={hymnsOfflineStatus}
-            cachedAt={hymnsCachedAt}
-            onSyncOffline={() => syncOfflineHymns(true)}
-          />
-        )}
+            {activePage === 'kidung' && (
+              <KidungPage
+                hymns={mergedHymns}
+                fontScale={fontScale}
+                onChangeFontScale={setFontScale}
+                offlineStatus={hymnsOfflineStatus}
+                cachedAt={hymnsCachedAt}
+                onSyncOffline={() => syncOfflineHymns(true)}
+              />
+            )}
 
-        {activePage === 'alkitab' && (
-          <AlkitabPage
-            books={state.bibleBooks}
-            fontScale={fontScale}
-            onChangeFontScale={setFontScale}
-          />
-        )}
+            {activePage === 'alkitab' && (
+              <AlkitabPage
+                books={state.bibleBooks}
+                fontScale={fontScale}
+                onChangeFontScale={setFontScale}
+              />
+            )}
 
-        {activePage === 'layanan' && (
-          <LayananPage whatsappSecretariat={state.profile.whatsappSecretariat} />
-        )}
+            {activePage === 'layanan' && (
+              <LayananPage whatsappSecretariat={state.profile.whatsappSecretariat} />
+            )}
 
-        {activePage === 'keuangan' && (
-          <KeuanganPage
-            finance={state.finance}
-            bankAccounts={state.profile.bankAccounts}
-            whatsappSecretariat={state.profile.whatsappSecretariat}
-          />
-        )}
+            {activePage === 'keuangan' && (
+              <KeuanganPage
+                finance={state.finance}
+                bankAccounts={state.profile.bankAccounts}
+                whatsappSecretariat={state.profile.whatsappSecretariat}
+              />
+            )}
 
-        {activePage === 'statistik' && <StatistikPage statistics={state.statistics} />}
+            {activePage === 'statistik' && <StatistikPage statistics={state.statistics} />}
 
-        {activePage === 'galeri' && (
-          <GaleriPage
-            gallery={state.gallery}
-            fontScale={fontScale}
-            onChangeFontScale={setFontScale}
-          />
-        )}
+            {activePage === 'galeri' && (
+              <GaleriPage
+                gallery={state.gallery}
+                fontScale={fontScale}
+                onChangeFontScale={setFontScale}
+              />
+            )}
 
-        {activePage === 'kuis' && (
-          <KuisRenunganPage
-            fontScale={fontScale}
-            onChangeFontScale={setFontScale}
-          />
-        )}
+            {activePage === 'kuis' && (
+              <KuisRenunganPage
+                fontScale={fontScale}
+                onChangeFontScale={setFontScale}
+              />
+            )}
 
-        {activePage === 'suara' && (
-          <SuaraEfataPage
-            fontScale={fontScale}
-            onChangeFontScale={setFontScale}
-          />
-        )}
+            {activePage === 'suara' && (
+              <SuaraEfataPage
+                fontScale={fontScale}
+                onChangeFontScale={setFontScale}
+              />
+            )}
 
-        {activePage === 'profil' && (
-          <ProfilPage
-            profile={state.profile}
-            gallery={state.gallery}
-            onNavigate={handleNavigate}
-          />
-        )}
+            {activePage === 'profil' && (
+              <ProfilPage
+                profile={state.profile}
+                gallery={state.gallery}
+                onNavigate={handleNavigate}
+              />
+            )}
 
-        {activePage === 'admin' && (
-          <AdminDashboard
-            state={{ ...state, hymns: mergedHymns }}
-            currentUser={currentUser}
-            onLogin={(user) => setCurrentUser(user)}
-            onLogout={() => setCurrentUser(null)}
-            onUpdateState={handleUpdateState}
-            onBackToPublic={() => handleNavigate('beranda')}
-            initialTab={adminInitialTab}
-          />
-        )}
+            {activePage === 'admin' && (
+              <AdminDashboard
+                state={{ ...state, hymns: mergedHymns }}
+                currentUser={currentUser}
+                onLogin={(user) => setCurrentUser(user)}
+                onLogout={() => setCurrentUser(null)}
+                onUpdateState={handleUpdateState}
+                onBackToPublic={() => handleNavigate('beranda')}
+                initialTab={adminInitialTab}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <FooterBar
