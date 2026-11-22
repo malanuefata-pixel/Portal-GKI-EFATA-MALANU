@@ -21,7 +21,7 @@ export const StatistikPage: React.FC<StatistikPageProps> = ({ statistics }) => {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2C59] dark:text-white">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#C2410C] dark:text-white">
           Data & Statistik Demografi Jemaat
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -31,7 +31,7 @@ export const StatistikPage: React.FC<StatistikPageProps> = ({ statistics }) => {
 
       {/* Top KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl bg-[#0F2C59] text-white p-5">
+        <div className="rounded-2xl bg-[#C2410C] text-white p-5">
           <p className="text-xs text-slate-300">Total Kepala Keluarga</p>
           <p className="font-mono-num text-3xl font-bold mt-1.5">{totalKK}</p>
           <p className="text-xs text-[#E5A93C] mt-1">4 Rayon · 8 Sektor</p>
@@ -69,8 +69,8 @@ export const StatistikPage: React.FC<StatistikPageProps> = ({ statistics }) => {
         {/* Per Rayon */}
         <section className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-5">
           <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <Users className="w-5 h-5 text-[#0F2C59] dark:text-[#E5A93C]" />
-            <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+            <Users className="w-5 h-5 text-[#C2410C] dark:text-[#E5A93C]" />
+            <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
               Sebaran Jemaat per Rayon
             </h2>
           </div>
@@ -88,13 +88,13 @@ export const StatistikPage: React.FC<StatistikPageProps> = ({ statistics }) => {
                         {r.sektors}
                       </span>
                     </div>
-                    <span className="font-mono-num text-xs font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+                    <span className="font-mono-num text-xs font-bold text-[#C2410C] dark:text-[#E5A93C]">
                       {r.kkCount} KK · {jiwa} Jiwa
                     </span>
                   </div>
                   <div className="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#0F2C59] dark:bg-[#D4AF37]"
+                      className="h-full rounded-full bg-[#C2410C] dark:bg-[#D4AF37]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -108,7 +108,7 @@ export const StatistikPage: React.FC<StatistikPageProps> = ({ statistics }) => {
         <section className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-5">
           <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
             <BarChart3 className="w-5 h-5 text-[#D4AF37]" />
-            <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+            <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
               Kategori Unsur Pelayanan
             </h2>
           </div>
@@ -125,7 +125,7 @@ export const StatistikPage: React.FC<StatistikPageProps> = ({ statistics }) => {
                         {u.label}
                       </span>
                     </div>
-                    <span className="font-mono-num text-xs font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+                    <span className="font-mono-num text-xs font-bold text-[#C2410C] dark:text-[#E5A93C]">
                       {u.memberCount} Jiwa
                     </span>
                   </div>
@@ -168,7 +168,7 @@ export const StatistikPage: React.FC<StatistikPageProps> = ({ statistics }) => {
                   <td className="py-3.5 px-4 text-right font-mono-num">{r.kkCount}</td>
                   <td className="py-3.5 px-4 text-right font-mono-num">{r.maleCount}</td>
                   <td className="py-3.5 px-4 text-right font-mono-num">{r.femaleCount}</td>
-                  <td className="py-3.5 px-6 text-right font-mono-num font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+                  <td className="py-3.5 px-6 text-right font-mono-num font-bold text-[#C2410C] dark:text-[#E5A93C]">
                     {r.maleCount + r.femaleCount}
                   </td>
                 </tr>

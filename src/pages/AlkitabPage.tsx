@@ -213,7 +213,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2C59] dark:text-white">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#C2410C] dark:text-white">
           Alkitab Digital Lengkap (Terjemahan Baru)
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -225,12 +225,12 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
       <section className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#0F2C59]/10 dark:bg-[#D4AF37]/15 text-[#0F2C59] dark:text-[#E5A93C] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#C2410C]/10 dark:bg-[#D4AF37]/15 text-[#C2410C] dark:text-[#E5A93C] flex items-center justify-center shrink-0">
               <HardDriveDownload className="w-5 h-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-base font-bold text-[#0F2C59] dark:text-white">
+                <h2 className="font-display text-base font-bold text-[#C2410C] dark:text-white">
                   Paket Alkitab Lengkap (PL & PB)
                 </h2>
                 {offlineStatus === 'ready' && isCompleteBible ? (
@@ -259,7 +259,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
             className="min-h-[40px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B1120] hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C] ${
+              className={`w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C] ${
                 offlineStatus === 'loading' ? 'animate-spin' : ''
               }`}
             />
@@ -289,7 +289,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
             type="button"
             disabled={!isCompleteBible}
             onClick={() => handleExport('ALL', 'txt')}
-            className="min-h-[38px] px-3 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="min-h-[38px] px-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Alkitab Lengkap PL+PB (.TXT)</span>
@@ -301,7 +301,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
             onClick={() => handleExport('PL', 'txt')}
             className="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
-            <FileText className="w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C]" />
+            <FileText className="w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C]" />
             <span>Perjanjian Lama (.TXT)</span>
           </button>
 
@@ -311,7 +311,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
             onClick={() => handleExport('PB', 'txt')}
             className="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
-            <FileText className="w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C]" />
+            <FileText className="w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C]" />
             <span>Perjanjian Baru (.TXT)</span>
           </button>
 
@@ -321,7 +321,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
             onClick={() => handleExport('ALL', 'json')}
             className="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
-            <Database className="w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C]" />
+            <Database className="w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C]" />
             <span>Database Lengkap (.JSON)</span>
           </button>
         </div>
@@ -351,7 +351,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                 onClick={() => setTestamentFilter(tab.id)}
                 className={`min-h-[36px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   testamentFilter === tab.id
-                    ? 'bg-white dark:bg-[#1E293B] text-[#0F2C59] dark:text-[#E5A93C] shadow-xs'
+                    ? 'bg-white dark:bg-[#1E293B] text-[#C2410C] dark:text-[#E5A93C] shadow-xs'
                     : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
@@ -385,7 +385,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                     onClick={() => handleSelectBook(book)}
                     className={`min-h-[40px] px-3 py-1.5 rounded-xl text-left flex items-center justify-between text-xs sm:text-sm transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] font-semibold'
+                        ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] font-semibold'
                         : 'bg-slate-50 dark:bg-[#0B1120]/60 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
@@ -412,7 +412,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                     onClick={() => setSelectedChapterNum(ch.chapter)}
                     className={`min-h-[38px] min-w-[42px] px-2.5 rounded-xl font-mono-num text-xs font-bold transition-colors cursor-pointer ${
                       activeChapter?.chapter === ch.chapter
-                        ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                        ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
@@ -433,7 +433,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                   <div className="flex items-center gap-2.5">
                     <BookOpen className="w-5 h-5 text-[#D4AF37] shrink-0" />
                     <div>
-                      <h2 className="reading-scaled-title font-display font-bold text-[#0F2C59] dark:text-white">
+                      <h2 className="reading-scaled-title font-display font-bold text-[#C2410C] dark:text-white">
                         {activeBook.name} Pasal {activeChapter.chapter}
                       </h2>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -487,7 +487,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                       onClick={() => setSearchScope('chapter')}
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
                         searchScope === 'chapter'
-                          ? 'bg-white dark:bg-[#1E293B] text-[#0F2C59] dark:text-[#E5A93C] shadow-xs'
+                          ? 'bg-white dark:bg-[#1E293B] text-[#C2410C] dark:text-[#E5A93C] shadow-xs'
                           : 'text-slate-600 dark:text-slate-400'
                       }`}
                     >
@@ -498,7 +498,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                       onClick={() => setSearchScope('all')}
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
                         searchScope === 'all'
-                          ? 'bg-white dark:bg-[#1E293B] text-[#0F2C59] dark:text-[#E5A93C] shadow-xs'
+                          ? 'bg-white dark:bg-[#1E293B] text-[#C2410C] dark:text-[#E5A93C] shadow-xs'
                           : 'text-slate-600 dark:text-slate-400'
                       }`}
                     >
@@ -533,7 +533,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                           className="w-full text-left rounded-xl bg-slate-50 dark:bg-[#0B1120]/70 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 p-3.5 space-y-1 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+                            <span className="text-xs font-bold text-[#C2410C] dark:text-[#E5A93C]">
                               {hit.bookName} {hit.chapter}:{hit.verse}
                             </span>
                             <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
@@ -557,7 +557,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                         className="group flex items-start justify-between gap-3 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/40 px-2 -mx-2 transition-colors"
                       >
                         <p className="reading-scaled-lg text-slate-800 dark:text-slate-100">
-                          <sup className="font-mono-num font-bold text-[#0F2C59] dark:text-[#E5A93C] mr-1.5 text-xs">
+                          <sup className="font-mono-num font-bold text-[#C2410C] dark:text-[#E5A93C] mr-1.5 text-xs">
                             {v.verse}
                           </sup>
                           {v.text}
@@ -567,7 +567,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                           onClick={() => handleCopyVerse(v.verse, v.text)}
                           title="Salin ayat"
                           aria-label={`Salin ayat ${v.verse}`}
-                          className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-[#0F2C59] dark:hover:text-[#E5A93C] shrink-0 cursor-pointer"
+                          className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-[#C2410C] dark:hover:text-[#E5A93C] shrink-0 cursor-pointer"
                         >
                           {copiedVerse === v.verse ? (
                             <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -592,7 +592,7 @@ export const AlkitabPage: React.FC<AlkitabPageProps> = ({
                     <button
                       type="button"
                       onClick={() => handleStepChapter(1)}
-                      className="min-h-[42px] px-4 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[42px] px-4 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <span>Pasal Berikutnya</span>
                       <ChevronRight className="w-4 h-4" />

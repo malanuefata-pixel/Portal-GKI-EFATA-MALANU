@@ -239,7 +239,7 @@ export default function App() {
             <ChurchEmblem logoUrl={state.profile.logoDriveUrl} size="xl" />
           </div>
           <div className="space-y-1.5">
-            <h1 className="font-display text-xl font-bold text-[#0F2C59] dark:text-white">
+            <h1 className="font-display text-xl font-bold text-[#C2410C] dark:text-white">
               GKI EFATA MALANU
             </h1>
             <p className="text-xs font-semibold tracking-widest text-[#B89225] dark:text-[#E5A93C]">
@@ -255,7 +255,7 @@ export default function App() {
               setIsExited(false);
               setActivePage('beranda');
             }}
-            className="w-full min-h-[44px] rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-sm font-semibold transition-colors cursor-pointer"
+            className="w-full min-h-[44px] rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-sm font-semibold transition-colors cursor-pointer"
           >
             Buka Kembali Portal
           </button>
@@ -276,7 +276,7 @@ export default function App() {
       <OfflineIndicator />
 
       {toastMsg && (
-        <div className="fixed top-16 right-4 z-50 rounded-xl bg-[#0F2C59] dark:bg-[#D4AF37] text-white dark:text-[#0B1120] px-4 py-2.5 text-xs font-semibold shadow-lg flex items-center gap-2">
+        <div className="fixed top-16 right-4 z-50 rounded-xl bg-[#C2410C] dark:bg-[#D4AF37] text-white dark:text-[#0B1120] px-4 py-2.5 text-xs font-semibold shadow-lg flex items-center gap-2">
           <Check className="w-4 h-4 shrink-0" />
           <span>{toastMsg}</span>
         </div>
@@ -288,7 +288,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleNavigate('beranda')}
-              className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0F2C59] dark:hover:text-[#E5A93C] transition-colors cursor-pointer"
+              className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#C2410C] dark:hover:text-[#E5A93C] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Kembali ke Beranda</span>
@@ -420,7 +420,7 @@ export default function App() {
               <div className="flex items-center gap-3">
                 <ChurchEmblem logoUrl={state.profile.logoDriveUrl} size="md" />
                 <div>
-                  <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+                  <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                     Tentang Aplikasi
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -451,7 +451,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={install}
-                  className="min-h-[42px] px-4 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl bg-[#C2410C] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Pasang PWA ke Layar Utama</span>
@@ -463,7 +463,7 @@ export default function App() {
                   setShowAboutModal(false);
                   handleNavigate('admin');
                 }}
-                className="min-h-[42px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-[#0F2C59] dark:text-[#E5A93C] flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[42px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-[#C2410C] dark:text-[#E5A93C] flex items-center gap-1.5 cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>Login Majelis / Admin</span>
@@ -478,7 +478,7 @@ export default function App() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 p-6 shadow-xl space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                 Pengaturan Portal
               </h2>
               <button
@@ -501,7 +501,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setDarkMode((d) => !d)}
-                className="min-h-[40px] px-3.5 rounded-xl bg-[#0F2C59] dark:bg-[#D4AF37] text-white dark:text-[#0B1120] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-3.5 rounded-xl bg-[#C2410C] dark:bg-[#D4AF37] text-white dark:text-[#0B1120] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                 <span>{darkMode ? 'Terang' : 'Gelap'}</span>
@@ -519,7 +519,7 @@ export default function App() {
                     onClick={() => setFontScale(sc)}
                     className={`min-h-[40px] rounded-xl font-mono-num text-xs font-bold transition-colors cursor-pointer ${
                       fontScale === sc
-                        ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                        ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
                         : 'bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
                     }`}
                   >
@@ -545,7 +545,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleSaveLogoUrl}
-                  className="min-h-[40px] px-3 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold cursor-pointer"
+                  className="min-h-[40px] px-3 rounded-xl bg-[#C2410C] text-white text-xs font-semibold cursor-pointer"
                 >
                   Simpan
                 </button>
@@ -563,7 +563,7 @@ export default function App() {
                   setAdminInitialTab('sync');
                   handleNavigate('admin');
                 }}
-                className="w-full min-h-[44px] rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[44px] rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Buat & Sinkronkan Google Sheet Baru</span>
               </button>
@@ -575,7 +575,7 @@ export default function App() {
                   setAdminInitialTab('jadwal');
                   handleNavigate('admin');
                 }}
-                className="w-full min-h-[44px] rounded-xl border border-[#0F2C59]/30 dark:border-[#D4AF37]/40 text-[#0F2C59] dark:text-[#E5A93C] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[44px] rounded-xl border border-[#C2410C]/30 dark:border-[#D4AF37]/40 text-[#C2410C] dark:text-[#E5A93C] text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Lock className="w-4 h-4" />
                 <span>Buka Dashboard Majelis / Admin</span>

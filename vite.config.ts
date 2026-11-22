@@ -19,7 +19,7 @@ export default defineConfig(() => {
           short_name: 'Efata Malanu',
           description:
             'Portal informasi ibadah, liturgi, kidung pujian, Alkitab, dan layanan administrasi Jemaat GKI Efata Malanu, Klasis Sorong.',
-          theme_color: '#0F2C59',
+          theme_color: '#C2410C',
           background_color: '#F8FAFC',
           display: 'standalone',
           start_url: '/',

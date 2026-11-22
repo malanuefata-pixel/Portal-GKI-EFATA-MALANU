@@ -232,7 +232,7 @@ export const LayananPage: React.FC<LayananPageProps> = ({ whatsappSecretariat })
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2C59] dark:text-white">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#C2410C] dark:text-white">
           Layanan Administrasi & Pastoral Jemaat
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -256,7 +256,7 @@ export const LayananPage: React.FC<LayananPageProps> = ({ whatsappSecretariat })
             onClick={() => setActiveTab(tab.id)}
             className={`min-h-[44px] px-3 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               activeTab === tab.id
-                ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] shadow-xs'
+                ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] shadow-xs'
                 : 'text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-800'
             }`}
           >
@@ -268,7 +268,7 @@ export const LayananPage: React.FC<LayananPageProps> = ({ whatsappSecretariat })
       {activeTab === 'dokumen' ? (
         <div className="space-y-4">
           <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-2">
-            <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+            <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
               Pusat Unduhan Formulir & Syarat Pelayanan Jemaat
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
@@ -284,7 +284,7 @@ export const LayananPage: React.FC<LayananPageProps> = ({ whatsappSecretariat })
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#0F2C59]/10 dark:bg-[#D4AF37]/15 text-[#0F2C59] dark:text-[#E5A93C]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#C2410C]/10 dark:bg-[#D4AF37]/15 text-[#C2410C] dark:text-[#E5A93C]">
                       {form.category}
                     </span>
                     <FileText className="w-4 h-4 text-slate-400" />
@@ -303,14 +303,14 @@ export const LayananPage: React.FC<LayananPageProps> = ({ whatsappSecretariat })
                     onClick={() => setActiveModalForm(form)}
                     className="flex-1 min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:bg-slate-200 dark:hover:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <ClipboardList className="w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C]" />
+                    <ClipboardList className="w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C]" />
                     <span>Pratinjau Syarat</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleDownloadTxt(form)}
-                    className="min-h-[38px] px-3.5 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="min-h-[38px] px-3.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Unduh .TXT</span>
@@ -328,7 +328,7 @@ export const LayananPage: React.FC<LayananPageProps> = ({ whatsappSecretariat })
         >
           <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
             <HeartHandshake className="w-5 h-5 text-[#D4AF37]" />
-            <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+            <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
               {activeTab === 'doa' && 'Formulir Pokok Doa Jemaat'}
               {activeTab === 'sakit' && 'Formulir Laporan Jemaat Sakit'}
               {activeTab === 'sakramen' && 'Formulir Pendaftaran Sakramen & Pelayanan'}
@@ -456,7 +456,7 @@ export const LayananPage: React.FC<LayananPageProps> = ({ whatsappSecretariat })
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
             <button
               type="submit"
-              className="flex-1 min-h-[46px] px-5 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="flex-1 min-h-[46px] px-5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>Kirim ke WhatsApp Sekretariat</span>
@@ -497,7 +497,7 @@ export const LayananPage: React.FC<LayananPageProps> = ({ whatsappSecretariat })
           >
             <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0F2C59] dark:text-[#E5A93C]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-[#E5A93C]">
                   {activeModalForm.category}
                 </span>
                 <h3 className="font-display font-bold text-base text-slate-900 dark:text-white">
@@ -539,7 +539,7 @@ export const LayananPage: React.FC<LayananPageProps> = ({ whatsappSecretariat })
               <button
                 type="button"
                 onClick={() => handleDownloadTxt(activeModalForm)}
-                className="min-h-[40px] px-4 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-4 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Unduh File .TXT</span>

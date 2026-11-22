@@ -118,7 +118,7 @@ export const KidungPage: React.FC<KidungPageProps> = ({
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2C59] dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#C2410C] dark:text-white">
             Kidung Pujian Jemaat Lengkap
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -131,12 +131,12 @@ export const KidungPage: React.FC<KidungPageProps> = ({
       <section className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#0F2C59]/10 dark:bg-[#D4AF37]/15 text-[#0F2C59] dark:text-[#E5A93C] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#C2410C]/10 dark:bg-[#D4AF37]/15 text-[#C2410C] dark:text-[#E5A93C] flex items-center justify-center shrink-0">
               <HardDriveDownload className="w-5 h-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-display text-base font-bold text-[#0F2C59] dark:text-white">
+                <h2 className="font-display text-base font-bold text-[#C2410C] dark:text-white">
                   Paket Kidung Pujian Lengkap (5 Buku Nyanyian)
                 </h2>
                 {offlineStatus === 'ready' && isFullLoaded ? (
@@ -166,7 +166,7 @@ export const KidungPage: React.FC<KidungPageProps> = ({
               className="min-h-[40px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B1120] hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:opacity-50"
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C] ${
+                className={`w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C] ${
                   offlineStatus === 'loading' ? 'animate-spin' : ''
                 }`}
               />
@@ -192,7 +192,7 @@ export const KidungPage: React.FC<KidungPageProps> = ({
           <button
             type="button"
             onClick={() => handleExport('ALL', 'txt')}
-            className="min-h-[38px] px-3 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[38px] px-3 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Semua 5 Buku (.TXT)</span>
@@ -206,7 +206,7 @@ export const KidungPage: React.FC<KidungPageProps> = ({
               onClick={() => handleExport(book, 'txt')}
               className="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
-              <FileText className="w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C]" />
+              <FileText className="w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C]" />
               <span>
                 {book} ({stats.counts[book]}) .TXT
               </span>
@@ -218,7 +218,7 @@ export const KidungPage: React.FC<KidungPageProps> = ({
             onClick={() => handleExport('ALL', 'json')}
             className="min-h-[38px] px-3 rounded-xl bg-slate-100 dark:bg-[#0B1120] hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <Database className="w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C]" />
+            <Database className="w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C]" />
             <span>Database Lengkap (.JSON)</span>
           </button>
         </div>
@@ -256,7 +256,7 @@ export const KidungPage: React.FC<KidungPageProps> = ({
                   onClick={() => setSelectedBook(book)}
                   className={`min-h-[36px] px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     selectedBook === book
-                      ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                      ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
@@ -285,12 +285,12 @@ export const KidungPage: React.FC<KidungPageProps> = ({
                     onClick={() => setActiveId(h.id)}
                     className={`w-full min-h-[52px] py-3 px-3 text-left flex items-center justify-between gap-3 rounded-xl transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-[#0F2C59]/8 dark:bg-[#D4AF37]/15 text-[#0F2C59] dark:text-[#E5A93C]'
+                        ? 'bg-[#C2410C]/8 dark:bg-[#D4AF37]/15 text-[#C2410C] dark:text-[#E5A93C]'
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-800 dark:text-slate-200'
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-mono-num font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+                      <p className="text-xs font-mono-num font-bold text-[#C2410C] dark:text-[#E5A93C]">
                         {h.book} No. {h.number}
                       </p>
                       <p className="text-sm font-semibold truncate">{h.title}</p>
@@ -314,7 +314,7 @@ export const KidungPage: React.FC<KidungPageProps> = ({
             <div className="space-y-6">
               <div className="pb-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#0F2C59] dark:text-[#E5A93C]">
+                  <p className="text-xs font-semibold text-[#C2410C] dark:text-[#E5A93C]">
                     {BOOK_FULL_NAMES[activeHymn.book]} ({activeHymn.book}) · Nomor{' '}
                     <span className="font-mono-num">{activeHymn.number}</span>
                   </p>
@@ -352,7 +352,7 @@ export const KidungPage: React.FC<KidungPageProps> = ({
               <div className="space-y-6">
                 {activeHymn.verses.map((v) => (
                   <div key={v.number} className="reading-scaled space-y-1.5">
-                    <p className="text-xs font-mono-num font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+                    <p className="text-xs font-mono-num font-bold text-[#C2410C] dark:text-[#E5A93C]">
                       Bait {v.number}
                     </p>
                     {v.lines.map((line, idx) => (
@@ -389,7 +389,7 @@ export const KidungPage: React.FC<KidungPageProps> = ({
                   type="button"
                   disabled={activeIndex < 0 || activeIndex >= filteredHymns.length - 1}
                   onClick={() => handleStepHymn(1)}
-                  className="min-h-[42px] px-4 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                  className="min-h-[42px] px-4 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
                 >
                   <span>Lagu Berikutnya</span>
                   <ChevronRight className="w-4 h-4" />

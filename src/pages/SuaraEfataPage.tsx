@@ -216,7 +216,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
   return (
     <div className="max-w-5xl mx-auto space-y-6" style={{ fontSize: `${fontScale}rem` }}>
       {/* Header Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#0F2C59] via-[#1B365D] to-[#0B1120] p-6 lg:p-8 text-white shadow-lg relative overflow-hidden">
+      <div className="rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#9A3412] to-[#0B1120] p-6 lg:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="absolute right-4 top-1/2 -translate-y-1/2 opacity-15 pointer-events-none">
           <Radio className="w-48 h-48 text-[#D4AF37]" />
         </div>
@@ -239,7 +239,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0F2C59]/10 dark:bg-[#D4AF37]/20 text-[#0F2C59] dark:text-[#E5A93C]">
+              <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C2410C]/10 dark:bg-[#D4AF37]/20 text-[#C2410C] dark:text-[#E5A93C]">
                 {activeSermon.category}
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 font-mono-num flex items-center gap-1">
@@ -247,7 +247,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
                 <span>{activeSermon.dateLabel}</span>
               </span>
             </div>
-            <h2 className="font-display text-lg sm:text-xl font-bold text-[#0F2C59] dark:text-white leading-snug">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[#C2410C] dark:text-white leading-snug">
               {activeSermon.title}
             </h2>
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
@@ -269,7 +269,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
               onClick={() => handleShareSermon(activeSermon)}
               className="min-h-[38px] px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Share2 className="w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C]" />
+              <Share2 className="w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C]" />
               <span>Bagikan Khotbah</span>
             </button>
           </div>
@@ -283,7 +283,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
             max={duration}
             value={currentTime}
             onChange={handleSeek}
-            className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#0F2C59] dark:accent-[#D4AF37]"
+            className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#C2410C] dark:accent-[#D4AF37]"
           />
           <div className="flex justify-between text-xs font-mono-num text-slate-500 dark:text-slate-400">
             <span>{formatTime(currentTime)}</span>
@@ -306,7 +306,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
             <button
               type="button"
               onClick={handleTogglePlay}
-              className="min-h-[48px] px-6 rounded-2xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-sm font-semibold flex items-center gap-2 shadow-sm transition-transform active:scale-95 cursor-pointer"
+              className="min-h-[48px] px-6 rounded-2xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-sm font-semibold flex items-center gap-2 shadow-sm transition-transform active:scale-95 cursor-pointer"
             >
               {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-current" />}
               <span>{isPlaying ? 'Jeda Audio' : 'Putar Khotbah'}</span>
@@ -346,14 +346,14 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
         {/* Ringkasan & Poin Khotbah */}
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B1120]/50 border border-slate-200 dark:border-slate-800 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#0F2C59] dark:text-[#E5A93C] flex items-center gap-1.5 uppercase tracking-wider">
+            <span className="text-xs font-bold text-[#C2410C] dark:text-[#E5A93C] flex items-center gap-1.5 uppercase tracking-wider">
               <FileText className="w-4 h-4" />
               <span>Ringkasan & Pokok Khotbah</span>
             </span>
             <button
               type="button"
               onClick={() => handleCopyPoints(activeSermon)}
-              className="text-xs text-slate-500 hover:text-[#0F2C59] dark:hover:text-[#E5A93C] flex items-center gap-1 cursor-pointer"
+              className="text-xs text-slate-500 hover:text-[#C2410C] dark:hover:text-[#E5A93C] flex items-center gap-1 cursor-pointer"
             >
               {copiedId === activeSermon.id ? (
                 <>
@@ -377,7 +377,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
                 key={idx}
                 className="text-xs text-slate-700 dark:text-slate-200 flex items-start gap-2 leading-relaxed"
               >
-                <span className="w-4 h-4 rounded-full bg-[#0F2C59]/10 dark:bg-[#D4AF37]/20 text-[#0F2C59] dark:text-[#E5A93C] flex items-center justify-center font-bold font-mono text-[10px] shrink-0 mt-0.5">
+                <span className="w-4 h-4 rounded-full bg-[#C2410C]/10 dark:bg-[#D4AF37]/20 text-[#C2410C] dark:text-[#E5A93C] flex items-center justify-center font-bold font-mono text-[10px] shrink-0 mt-0.5">
                   {idx + 1}
                 </span>
                 <span>{point}</span>
@@ -397,8 +397,8 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
               onClick={() => setSelectedCategory(cat)}
               className={`min-h-[38px] px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
-                  : 'bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-[#0F2C59]'
+                  ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                  : 'bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-[#C2410C]'
               }`}
             >
               {cat}
@@ -413,7 +413,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari tema, pengkhotbah, nats..."
-            className="w-full min-h-[40px] pl-9 pr-4 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 text-xs focus:outline-hidden focus:border-[#0F2C59]"
+            className="w-full min-h-[40px] pl-9 pr-4 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 text-xs focus:outline-hidden focus:border-[#C2410C]"
           />
         </div>
       </div>
@@ -428,7 +428,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
               onClick={() => handleSelectSermon(item)}
               className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                 isSelected
-                  ? 'bg-blue-50/70 dark:bg-blue-950/30 border-[#0F2C59] dark:border-[#D4AF37]'
+                  ? 'bg-orange-50/70 dark:bg-orange-950/30 border-[#C2410C] dark:border-[#D4AF37]'
                   : 'bg-white dark:bg-[#1E293B] border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
@@ -436,7 +436,7 @@ export function SuaraEfataPage({ fontScale }: SuaraEfataPageProps) {
                 <div
                   className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
                     isSelected && isPlaying
-                      ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] animate-pulse'
+                      ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] animate-pulse'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                   }`}
                 >

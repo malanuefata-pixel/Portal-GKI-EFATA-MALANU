@@ -301,7 +301,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                 Integrasi Langsung Google Sheets
               </h2>
               <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
@@ -381,7 +381,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
               <div className="flex items-start gap-3">
                 <Music className="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="font-display text-base font-bold text-[#0F2C59] dark:text-white">
+                  <h3 className="font-display text-base font-bold text-[#C2410C] dark:text-white">
                     Google Sheet Khusus Kidung Pujian (5 Buku Nyanyian)
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
@@ -397,7 +397,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
                   type="button"
                   disabled={syncBusy}
                   onClick={() => setPendingConfirm('create-hymns')}
-                  className="min-h-[44px] px-4 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-4 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4" />
                   <span>
@@ -435,7 +435,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
                     onClick={() => setPendingConfirm('push-hymns')}
                     className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
                   >
-                    <UploadCloud className="w-4 h-4 text-[#0F2C59] dark:text-[#E5A93C]" />
+                    <UploadCloud className="w-4 h-4 text-[#C2410C] dark:text-[#E5A93C]" />
                     <span>Push Kidung ke Sheet Ini</span>
                   </button>
 
@@ -446,7 +446,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
                     className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw
-                      className={`w-4 h-4 text-[#0F2C59] dark:text-[#E5A93C] ${
+                      className={`w-4 h-4 text-[#C2410C] dark:text-[#E5A93C] ${
                         syncBusy ? 'animate-spin' : ''
                       }`}
                     />
@@ -459,7 +459,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
             {/* Section B: Google Sheet Database Utama Portal */}
             <div className="p-5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 space-y-4">
               <div>
-                <h3 className="font-display text-base font-bold text-[#0F2C59] dark:text-white">
+                <h3 className="font-display text-base font-bold text-[#C2410C] dark:text-white">
                   Google Sheet Database Utama Portal (7 Tab Administrasi)
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
@@ -472,7 +472,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
                   type="button"
                   disabled={syncBusy}
                   onClick={() => setPendingConfirm('create-main')}
-                  className="min-h-[44px] px-4 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-4 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Buat Google Sheet Utama Baru & Sinkronkan</span>
@@ -506,7 +506,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
                     onClick={() => setPendingConfirm('push-main')}
                     className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
                   >
-                    <UploadCloud className="w-4 h-4 text-[#0F2C59] dark:text-[#E5A93C]" />
+                    <UploadCloud className="w-4 h-4 text-[#C2410C] dark:text-[#E5A93C]" />
                     <span>Push Data Utama ke Sheet Ini</span>
                   </button>
 
@@ -517,7 +517,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
                     className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <RefreshCw
-                      className={`w-4 h-4 text-[#0F2C59] dark:text-[#E5A93C] ${
+                      className={`w-4 h-4 text-[#C2410C] dark:text-[#E5A93C] ${
                         syncBusy ? 'animate-spin' : ''
                       }`}
                     />
@@ -534,7 +534,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
       {pendingConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 p-6 shadow-xl space-y-4">
-            <h3 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+            <h3 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
               {pendingConfirm === 'create-hymns' && 'Konfirmasi Buat Sheet Kidung Pujian'}
               {pendingConfirm === 'push-hymns' && 'Konfirmasi Perbarui Sheet Kidung Pujian'}
               {pendingConfirm === 'create-main' && 'Konfirmasi Buat Sheet Utama Portal'}
@@ -566,7 +566,7 @@ export const GoogleSheetsSyncPanel: React.FC<GoogleSheetsSyncPanelProps> = ({
                   else if (pendingConfirm === 'create-main') executeCreateMainSheet();
                   else executePushMainSheet();
                 }}
-                className="min-h-[42px] px-4 rounded-xl bg-[#0F2C59] dark:bg-[#D4AF37] text-white dark:text-[#0B1120] text-xs font-semibold cursor-pointer"
+                className="min-h-[42px] px-4 rounded-xl bg-[#C2410C] dark:bg-[#D4AF37] text-white dark:text-[#0B1120] text-xs font-semibold cursor-pointer"
               >
                 Konfirmasi & Sinkronkan
               </button>

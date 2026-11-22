@@ -96,7 +96,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2C59] dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#C2410C] dark:text-white">
             Keuangan & Persembahan Digital
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -111,7 +111,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
             onClick={() => setActiveTab('persembahan')}
             className={`min-h-[40px] px-4 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'persembahan'
-                ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] shadow-xs'
+                ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -123,7 +123,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
             onClick={() => setActiveTab('laporan')}
             className={`min-h-[40px] px-4 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
               activeTab === 'laporan'
-                ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] shadow-xs'
+                ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -136,7 +136,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
       {activeTab === 'persembahan' && (
         <div className="space-y-6">
           {/* Banner Ajakan Persembahan */}
-          <div className="rounded-2xl bg-gradient-to-r from-[#0F2C59] via-[#1B365D] to-[#0B1120] p-6 lg:p-7 text-white shadow-md relative overflow-hidden">
+          <div className="rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#9A3412] to-[#0B1120] p-6 lg:p-7 text-white shadow-md relative overflow-hidden">
             <div className="absolute right-4 top-1/2 -translate-y-1/2 opacity-10 pointer-events-none">
               <QrCode className="w-48 h-48 text-[#D4AF37]" />
             </div>
@@ -158,7 +158,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
             {/* Rekening Bank & QRIS */}
             <div className="lg:col-span-7 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-display text-base sm:text-lg font-bold text-[#0F2C59] dark:text-white flex items-center gap-2">
+                <h3 className="font-display text-base sm:text-lg font-bold text-[#C2410C] dark:text-white flex items-center gap-2">
                   <Landmark className="w-4 h-4 text-[#D4AF37]" />
                   <span>Daftar Rekening Resmi Gereja</span>
                 </h3>
@@ -168,11 +168,11 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
               {bankAccounts.map((b) => (
                 <div
                   key={b.id}
-                  className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:border-[#0F2C59]/40 dark:hover:border-[#D4AF37]/50 transition-all space-y-3"
+                  className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:border-[#C2410C]/40 dark:hover:border-[#D4AF37]/50 transition-all space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#0F2C59]/10 dark:bg-[#D4AF37]/20 text-[#0F2C59] dark:text-[#E5A93C]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#C2410C]/10 dark:bg-[#D4AF37]/20 text-[#C2410C] dark:text-[#E5A93C]">
                         {b.bankName}
                       </span>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -215,7 +215,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
               <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <QrCode className="w-5 h-5 text-[#0F2C59] dark:text-[#D4AF37]" />
+                    <QrCode className="w-5 h-5 text-[#C2410C] dark:text-[#D4AF37]" />
                     <h4 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                       QRIS Nasional Standar Bank Indonesia
                     </h4>
@@ -234,7 +234,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <p className="text-xs font-bold text-[#0F2C59] dark:text-[#D4AF37]">
+                    <p className="text-xs font-bold text-[#C2410C] dark:text-[#D4AF37]">
                       NMID: ID102003884912
                     </p>
                     <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
@@ -252,7 +252,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
             <div className="lg:col-span-5">
               <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 shadow-xs space-y-4">
                 <div className="space-y-1">
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#0F2C59] dark:text-white flex items-center gap-2">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-[#C2410C] dark:text-white flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
                     <span>Konfirmasi Bukti Transfer</span>
                   </h3>
@@ -272,7 +272,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
                       value={donorName}
                       onChange={(e) => setDonorName(e.target.value)}
                       placeholder="Contoh: Kel. Korwa / NN"
-                      className="w-full min-h-[40px] px-3.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#0F2C59]"
+                      className="w-full min-h-[40px] px-3.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#C2410C]"
                     />
                   </div>
 
@@ -286,7 +286,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
                         value={rayonOrSector}
                         onChange={(e) => setRayonOrSector(e.target.value)}
                         placeholder="Rayon 1 / Sion"
-                        className="w-full min-h-[40px] px-3.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#0F2C59]"
+                        className="w-full min-h-[40px] px-3.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#C2410C]"
                       />
                     </div>
 
@@ -297,7 +297,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
                       <select
                         value={offeringType}
                         onChange={(e) => setOfferingType(e.target.value)}
-                        className="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#0F2C59]"
+                        className="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#C2410C]"
                       >
                         <option value="Persembahan Syukur">Syukur</option>
                         <option value="Persepuluhan">Persepuluhan</option>
@@ -316,7 +316,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
                       <select
                         value={bankDestination}
                         onChange={(e) => setBankDestination(e.target.value)}
-                        className="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#0F2C59]"
+                        className="w-full min-h-[40px] px-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#C2410C]"
                       >
                         <option value="Bank Papua">Bank Papua</option>
                         <option value="Bank BRI">Bank BRI</option>
@@ -335,7 +335,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
                         value={amountInput}
                         onChange={(e) => setAmountInput(e.target.value)}
                         placeholder="Contoh: 250000"
-                        className="w-full min-h-[40px] px-3.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs font-mono-num focus:outline-hidden focus:border-[#0F2C59]"
+                        className="w-full min-h-[40px] px-3.5 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs font-mono-num focus:outline-hidden focus:border-[#C2410C]"
                       />
                     </div>
                   </div>
@@ -349,7 +349,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
                       value={prayerNote}
                       onChange={(e) => setPrayerNote(e.target.value)}
                       placeholder="Ucapan syukur atas berkat Tuhan..."
-                      className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#0F2C59]"
+                      className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-700 text-xs focus:outline-hidden focus:border-[#C2410C]"
                     />
                   </div>
 
@@ -371,7 +371,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
         <div className="space-y-6">
           {/* Summary Metric Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-2xl bg-[#0F2C59] text-white p-6 shadow-sm">
+            <div className="rounded-2xl bg-[#C2410C] text-white p-6 shadow-sm">
               <div className="flex items-center justify-between text-xs text-slate-300">
                 <span>Posisi Saldo Kas Jemaat</span>
                 <Wallet className="w-4 h-4 text-[#E5A93C]" />
@@ -415,7 +415,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
               <div className="flex items-center gap-2.5">
                 <Building2 className="w-5 h-5 text-[#D4AF37]" />
                 <div>
-                  <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+                  <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                     Progres Dana Aksi Pembangunan
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -423,14 +423,14 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
                   </p>
                 </div>
               </div>
-              <span className="font-mono-num text-lg font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+              <span className="font-mono-num text-lg font-bold text-[#C2410C] dark:text-[#E5A93C]">
                 {progressPct}% Tercapai
               </span>
             </div>
 
             <div className="w-full h-3.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#0F2C59] to-[#D4AF37] rounded-full transition-all duration-300"
+                className="h-full bg-gradient-to-r from-[#C2410C] to-[#D4AF37] rounded-full transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -454,7 +454,7 @@ export const KeuanganPage: React.FC<KeuanganPageProps> = ({
           {/* Rincian Persembahan Minggu Lalu */}
           <section className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
             <div className="p-6 pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                 Rincian Persembahan Ibadah Minggu Lalu
               </h2>
             </div>

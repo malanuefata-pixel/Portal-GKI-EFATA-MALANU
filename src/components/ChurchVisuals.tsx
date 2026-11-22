@@ -63,7 +63,7 @@ export const ChurchEmblem: React.FC<EmblemProps> = ({ logoUrl, size = 'md' }) =>
 
   return (
     <div
-      className={`${dims} rounded-full bg-[#0F2C59] border border-[#D4AF37]/70 flex items-center justify-center shrink-0 shadow-sm`}
+      className={`${dims} rounded-full bg-[#C2410C] border border-[#D4AF37]/70 flex items-center justify-center shrink-0 shadow-sm`}
       aria-label="Logo GKI di Tanah Papua"
     >
       <svg viewBox="0 0 80 80" className="w-[82%] h-[82%]" fill="none">
@@ -78,7 +78,7 @@ export const ChurchEmblem: React.FC<EmblemProps> = ({ logoUrl, size = 'md' }) =>
           strokeWidth="1.8"
           strokeLinejoin="round"
         />
-        <line x1="40" y1="51.5" x2="40" y2="63.5" stroke="#0F2C59" strokeWidth="1.5" />
+        <line x1="40" y1="51.5" x2="40" y2="63.5" stroke="#C2410C" strokeWidth="1.5" />
       </svg>
     </div>
   );
@@ -111,7 +111,7 @@ export const GalleryCardMedia: React.FC<GalleryImageProps> = ({ imageUrl, title,
   }
 
   return (
-    <div className="w-full h-44 bg-gradient-to-br from-[#0F2C59] to-[#1B365D] flex flex-col items-center justify-center px-4 text-center relative overflow-hidden">
+    <div className="w-full h-44 bg-gradient-to-br from-[#C2410C] to-[#9A3412] flex flex-col items-center justify-center px-4 text-center relative overflow-hidden">
       <div className="absolute inset-0 opacity-15">
         <svg viewBox="0 0 240 160" className="w-full h-full">
           <circle cx="120" cy="80" r="62" stroke="#D4AF37" strokeWidth="1.5" fill="none" />

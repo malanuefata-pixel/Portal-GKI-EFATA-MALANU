@@ -24,7 +24,7 @@ export const LiturgiPage: React.FC<LiturgiPageProps> = ({
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header Liturgi */}
-      <div className="rounded-2xl bg-[#0F2C59] text-white p-6 sm:p-8 shadow-sm">
+      <div className="rounded-2xl bg-[#C2410C] text-white p-6 sm:p-8 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#E5A93C] font-medium">
           <span>{liturgy.sundayDate}</span>
           <span>{liturgy.liturgicalColor}</span>
@@ -87,7 +87,7 @@ export const LiturgiPage: React.FC<LiturgiPageProps> = ({
             return (
               <article key={step.id} className="p-5 sm:p-7 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="reading-scaled-title font-display font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+                  <h2 className="reading-scaled-title font-display font-bold text-[#C2410C] dark:text-[#E5A93C]">
                     {String(step.order).padStart(2, '0')}. {step.title}
                   </h2>
                   {step.instruction && (
@@ -107,7 +107,7 @@ export const LiturgiPage: React.FC<LiturgiPageProps> = ({
                 {step.hymnBook && step.hymnNumber && (
                   <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700/70 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-[#0F2C59] dark:text-[#E5A93C] font-semibold">
+                      <div className="flex items-center gap-2 text-[#C2410C] dark:text-[#E5A93C] font-semibold">
                         <Music className="w-4 h-4 shrink-0" />
                         <span className="reading-scaled">
                           {step.hymnVersesLabel || `${step.hymnBook} No. ${step.hymnNumber}`}
@@ -125,7 +125,7 @@ export const LiturgiPage: React.FC<LiturgiPageProps> = ({
                       <div className="space-y-4 pl-2 sm:pl-4">
                         {versesToRender.map((verse) => (
                           <div key={verse.number} className="reading-scaled space-y-1">
-                            <p className="text-xs font-mono-num font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+                            <p className="text-xs font-mono-num font-bold text-[#C2410C] dark:text-[#E5A93C]">
                               Bait {verse.number}
                             </p>
                             {verse.lines.map((line, i) => (

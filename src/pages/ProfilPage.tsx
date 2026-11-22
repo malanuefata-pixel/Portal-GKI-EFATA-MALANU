@@ -42,7 +42,7 @@ export const ProfilPage: React.FC<ProfilPageProps> = ({
   return (
     <div className="max-w-5xl mx-auto space-y-8">
       {/* Identity Header */}
-      <section className="rounded-2xl bg-[#0F2C59] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <section className="rounded-2xl bg-[#C2410C] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="flex items-start sm:items-center gap-4">
           <ChurchEmblem logoUrl={profile.logoDriveUrl} size="lg" />
           <div>
@@ -72,7 +72,7 @@ export const ProfilPage: React.FC<ProfilPageProps> = ({
       {/* Sejarah & Majelis */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <section className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-          <h2 className="font-display text-xl font-bold text-[#0F2C59] dark:text-white pb-3 border-b border-slate-100 dark:border-slate-800">
+          <h2 className="font-display text-xl font-bold text-[#C2410C] dark:text-white pb-3 border-b border-slate-100 dark:border-slate-800">
             Sejarah Singkat Jemaat
           </h2>
           <div className="space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
@@ -85,7 +85,7 @@ export const ProfilPage: React.FC<ProfilPageProps> = ({
         <section className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
           <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
             <Users className="w-5 h-5 text-[#D4AF37]" />
-            <h2 className="font-display text-xl font-bold text-[#0F2C59] dark:text-white">
+            <h2 className="font-display text-xl font-bold text-[#C2410C] dark:text-white">
               Struktur Majelis Jemaat
             </h2>
           </div>
@@ -103,8 +103,8 @@ export const ProfilPage: React.FC<ProfilPageProps> = ({
       {/* Rekening Persembahan */}
       <section className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
         <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-          <CreditCard className="w-5 h-5 text-[#0F2C59] dark:text-[#E5A93C]" />
-          <h2 className="font-display text-xl font-bold text-[#0F2C59] dark:text-white">
+          <CreditCard className="w-5 h-5 text-[#C2410C] dark:text-[#E5A93C]" />
+          <h2 className="font-display text-xl font-bold text-[#C2410C] dark:text-white">
             Informasi Rekening Persembahan Jemaat
           </h2>
         </div>
@@ -116,7 +116,7 @@ export const ProfilPage: React.FC<ProfilPageProps> = ({
               className="rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4"
             >
               <div>
-                <p className="text-xs font-semibold text-[#0F2C59] dark:text-[#E5A93C]">
+                <p className="text-xs font-semibold text-[#C2410C] dark:text-[#E5A93C]">
                   {acc.bankName}
                 </p>
                 <p className="font-mono-num text-xl font-bold text-slate-900 dark:text-white mt-1">
@@ -131,7 +131,7 @@ export const ProfilPage: React.FC<ProfilPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopyAccount(acc.id, acc.accountNumber)}
-                className="min-h-[42px] px-4 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 hover:border-[#0F2C59] dark:hover:border-[#D4AF37] text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="min-h-[42px] px-4 rounded-xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 hover:border-[#C2410C] dark:hover:border-[#D4AF37] text-xs font-semibold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 {copiedId === acc.id ? (
                   <>
@@ -155,7 +155,7 @@ export const ProfilPage: React.FC<ProfilPageProps> = ({
       {/* Galeri Kegiatan Jemaat */}
       <section className="space-y-4">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-display text-xl font-bold text-[#0F2C59] dark:text-white">
+          <h2 className="font-display text-xl font-bold text-[#C2410C] dark:text-white">
             Galeri Kegiatan Jemaat
           </h2>
           <span className="text-xs text-slate-500 dark:text-slate-400">
@@ -190,7 +190,7 @@ export const ProfilPage: React.FC<ProfilPageProps> = ({
       <section className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         <div className="lg:col-span-5 p-6 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-[#0F2C59] dark:text-white">
+            <h2 className="font-display text-xl font-bold text-[#C2410C] dark:text-white">
               Lokasi Gedung Gereja & Sekretariat
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300">{profile.address}</p>
@@ -213,7 +213,7 @@ export const ProfilPage: React.FC<ProfilPageProps> = ({
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] px-4 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] text-white text-xs font-semibold flex items-center justify-center transition-colors"
+            className="min-h-[44px] px-4 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-semibold flex items-center justify-center transition-colors"
           >
             Buka di Aplikasi Google Maps
           </a>

@@ -69,7 +69,7 @@ export const TopNavigation: React.FC<TopHeaderProps> = ({
         {/* Kiri: Hari, Tanggal, Bulan dan Tahun */}
         <time
           dateTime={now.toISOString().slice(0, 10)}
-          className="text-xs sm:text-sm font-semibold text-[#0F2C59] dark:text-[#F1F5F9] truncate"
+          className="text-xs sm:text-sm font-semibold text-[#C2410C] dark:text-[#F1F5F9] truncate"
         >
           {formatIndonesianDate(now)}
         </time>
@@ -89,7 +89,7 @@ export const TopNavigation: React.FC<TopHeaderProps> = ({
               <span>A</span>
             </button>
 
-            <span className="px-1.5 font-mono-num text-[11px] font-semibold text-[#0F2C59] dark:text-[#E5A93C] border-x border-slate-200 dark:border-slate-700 select-none">
+            <span className="px-1.5 font-mono-num text-[11px] font-semibold text-[#C2410C] dark:text-[#E5A93C] border-x border-slate-200 dark:border-slate-700 select-none">
               {Math.round(fontScale * 100)}%
             </span>
 
@@ -116,7 +116,7 @@ export const TopNavigation: React.FC<TopHeaderProps> = ({
             {darkMode ? (
               <Sun className="w-4 h-4 text-[#E5A93C]" />
             ) : (
-              <Moon className="w-4 h-4 text-[#0F2C59]" />
+              <Moon className="w-4 h-4 text-[#C2410C]" />
             )}
           </button>
         </div>
@@ -141,7 +141,7 @@ export const BottomNavigation: React.FC<FooterActionProps> = ({
         <button
           type="button"
           onClick={onOpenAbout}
-          className="min-h-[48px] px-1 flex flex-col items-center justify-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#0F2C59] dark:hover:text-[#E5A93C] transition-colors cursor-pointer"
+          className="min-h-[48px] px-1 flex flex-col items-center justify-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#C2410C] dark:hover:text-[#E5A93C] transition-colors cursor-pointer"
         >
           <Info className="w-5 h-5" />
           <span className="text-[10px] font-semibold leading-none whitespace-nowrap">
@@ -153,7 +153,7 @@ export const BottomNavigation: React.FC<FooterActionProps> = ({
           type="button"
           onClick={onRefresh}
           disabled={isRefreshing}
-          className="min-h-[48px] px-1 flex flex-col items-center justify-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#0F2C59] dark:hover:text-[#E5A93C] transition-colors cursor-pointer disabled:opacity-60"
+          className="min-h-[48px] px-1 flex flex-col items-center justify-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#C2410C] dark:hover:text-[#E5A93C] transition-colors cursor-pointer disabled:opacity-60"
         >
           <RefreshCw className={`w-5 h-5 ${isRefreshing ? 'animate-spin' : ''}`} />
           <span className="text-[10px] font-semibold leading-none whitespace-nowrap">
@@ -164,7 +164,7 @@ export const BottomNavigation: React.FC<FooterActionProps> = ({
         <button
           type="button"
           onClick={onOpenSettings}
-          className="min-h-[48px] px-1 flex flex-col items-center justify-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#0F2C59] dark:hover:text-[#E5A93C] transition-colors cursor-pointer"
+          className="min-h-[48px] px-1 flex flex-col items-center justify-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#C2410C] dark:hover:text-[#E5A93C] transition-colors cursor-pointer"
         >
           <Settings className="w-5 h-5" />
           <span className="text-[10px] font-semibold leading-none whitespace-nowrap">
@@ -222,7 +222,7 @@ export const FooterBar: React.FC<FooterActionProps> = ({
             onClick={onOpenAbout}
             className="min-h-[40px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <Info className="w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C]" />
+            <Info className="w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C]" />
             <span>Tentang aplikasi</span>
           </button>
 
@@ -232,7 +232,7 @@ export const FooterBar: React.FC<FooterActionProps> = ({
             disabled={isRefreshing}
             className="min-h-[40px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer disabled:opacity-60 whitespace-nowrap"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C] ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C] ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
           </button>
 
@@ -241,7 +241,7 @@ export const FooterBar: React.FC<FooterActionProps> = ({
             onClick={onOpenSettings}
             className="min-h-[40px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <Settings className="w-3.5 h-3.5 text-[#0F2C59] dark:text-[#E5A93C]" />
+            <Settings className="w-3.5 h-3.5 text-[#C2410C] dark:text-[#E5A93C]" />
             <span>Pengaturan</span>
           </button>
 

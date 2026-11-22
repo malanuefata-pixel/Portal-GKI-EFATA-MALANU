@@ -42,7 +42,7 @@ export const GaleriPage: React.FC<GaleriPageProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2C59] dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#C2410C] dark:text-white">
             Galeri & Dokumentasi Kegiatan Jemaat
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -78,7 +78,7 @@ export const GaleriPage: React.FC<GaleriPageProps> = ({
               onClick={() => setSelectedCategory(cat)}
               className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                  ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
@@ -112,7 +112,7 @@ export const GaleriPage: React.FC<GaleriPageProps> = ({
               <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-[#0F2C59] dark:text-[#E5A93C] uppercase tracking-wider">
+                    <span className="text-[11px] font-semibold text-[#C2410C] dark:text-[#E5A93C] uppercase tracking-wider">
                       {g.category}
                     </span>
                     <span className="text-[11px] text-slate-400 font-mono-num">{g.dateLabel}</span>
@@ -143,7 +143,7 @@ export const GaleriPage: React.FC<GaleriPageProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#0F2C59] dark:text-[#E5A93C] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#C2410C] dark:text-[#E5A93C] uppercase tracking-wider">
                 {activeImage.category} · {activeImage.dateLabel}
               </span>
               <button

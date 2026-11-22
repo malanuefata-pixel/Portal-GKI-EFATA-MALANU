@@ -116,12 +116,13 @@ export const HomePage: React.FC<HomePageProps> = ({ state, onNavigate }) => {
   return (
     <div className="max-w-3xl mx-auto flex flex-col justify-center gap-8 py-4 sm:py-8">
       {/* 1. Header Clean 3 Baris: Logo_GKI_Big.png -> GKI EFATA MALANU -> KLASIS SORONG */}
-      <header className="flex flex-col items-center justify-center text-center pt-2">
+      <header className="relative flex flex-col items-center justify-center text-center pt-2">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-orange-400/20 dark:bg-orange-600/15 rounded-full blur-3xl pointer-events-none -z-10" />
         <div className="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
           <ChurchEmblem logoUrl={profile.logoDriveUrl || '/Logo_GKI_Big.png'} size="xl" />
         </div>
 
-        <h1 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F2C59] dark:text-white text-balance">
+        <h1 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#C2410C] dark:text-white text-balance">
           GKI EFATA MALANU
         </h1>
 
@@ -135,7 +136,7 @@ export const HomePage: React.FC<HomePageProps> = ({ state, onNavigate }) => {
         <div className="relative rounded-2xl bg-white dark:bg-[#1E293B] border border-[#D4AF37]/40 dark:border-[#D4AF37]/30 p-5 sm:p-6 shadow-sm overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[#D4AF37]/10 to-transparent rounded-bl-full pointer-events-none" />
           <div className="flex items-start gap-3.5 relative z-10">
-            <div className="w-10 h-10 rounded-xl bg-[#0F2C59]/10 dark:bg-[#D4AF37]/20 text-[#0F2C59] dark:text-[#E5A93C] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-10 h-10 rounded-xl bg-[#C2410C]/10 dark:bg-[#D4AF37]/20 text-[#C2410C] dark:text-[#E5A93C] flex items-center justify-center shrink-0 mt-0.5">
               <Quote className="w-5 h-5" />
             </div>
             <div className="space-y-2.5 flex-1">
@@ -156,13 +157,13 @@ export const HomePage: React.FC<HomePageProps> = ({ state, onNavigate }) => {
                 “{todayVerse.text}”
               </blockquote>
               <div className="pt-1 flex items-center justify-between flex-wrap gap-2">
-                <p className="text-xs font-bold text-[#0F2C59] dark:text-[#E5A93C]">
+                <p className="text-xs font-bold text-[#C2410C] dark:text-[#E5A93C]">
                   — {todayVerse.ref} (Terjemahan Baru)
                 </p>
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="min-h-[36px] px-3.5 rounded-xl bg-[#0F2C59]/10 hover:bg-[#0F2C59]/20 dark:bg-[#D4AF37]/20 dark:hover:bg-[#D4AF37]/30 text-[#0F2C59] dark:text-[#E5A93C] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="min-h-[36px] px-3.5 rounded-xl bg-[#C2410C]/10 hover:bg-[#C2410C]/20 dark:bg-[#D4AF37]/20 dark:hover:bg-[#D4AF37]/30 text-[#C2410C] dark:text-[#E5A93C] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>Bagikan Ayat</span>
@@ -183,9 +184,9 @@ export const HomePage: React.FC<HomePageProps> = ({ state, onNavigate }) => {
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className="group min-h-[108px] sm:min-h-[120px] p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200/90 dark:border-slate-800 hover:border-[#0F2C59]/40 dark:hover:border-[#D4AF37]/60 shadow-xs hover:shadow-sm transition-all flex flex-col items-center justify-center text-center gap-3 cursor-pointer active:scale-[0.98]"
+                className="group min-h-[108px] sm:min-h-[120px] p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200/90 dark:border-slate-800 hover:border-[#C2410C]/40 dark:hover:border-[#D4AF37]/60 shadow-xs hover:shadow-sm transition-all flex flex-col items-center justify-center text-center gap-3 cursor-pointer active:scale-[0.98]"
               >
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0F2C59]/8 dark:bg-[#D4AF37]/15 text-[#0F2C59] dark:text-[#E5A93C] flex items-center justify-center group-hover:bg-[#0F2C59] group-hover:text-white dark:group-hover:bg-[#D4AF37] dark:group-hover:text-[#0B1120] transition-colors">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#C2410C]/8 dark:bg-[#D4AF37]/15 text-[#C2410C] dark:text-[#E5A93C] flex items-center justify-center group-hover:bg-[#C2410C] group-hover:text-white dark:group-hover:bg-[#D4AF37] dark:group-hover:text-[#0B1120] transition-colors">
                   <Icon className="w-6 h-6" />
                 </div>
                 <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-tight">

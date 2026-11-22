@@ -115,7 +115,7 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
   return (
     <div className="space-y-6" style={{ fontSize: `${fontScale}rem` }}>
       {/* Header Banner */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#0F2C59] via-[#1B365D] to-[#0B1120] p-6 lg:p-8 text-white shadow-lg relative overflow-hidden">
+      <div className="rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#9A3412] to-[#0B1120] p-6 lg:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="absolute right-4 top-1/2 -translate-y-1/2 opacity-15 pointer-events-none">
           <Sparkles className="w-40 h-40 text-[#D4AF37]" />
         </div>
@@ -145,7 +145,7 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
 
       {loading && (
         <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-12 text-center space-y-4 shadow-sm">
-          <div className="w-10 h-10 border-4 border-[#0F2C59] border-t-transparent dark:border-[#D4AF37] dark:border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-10 h-10 border-4 border-[#C2410C] border-t-transparent dark:border-[#D4AF37] dark:border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
             Google Gemini sedang menyiapkan Renungan & Kuis hari ini...
           </p>
@@ -158,7 +158,7 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
           <button
             type="button"
             onClick={fetchContent}
-            className="px-4 py-2 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold hover:bg-[#1B365D] transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] transition-colors cursor-pointer"
           >
             Coba Lagi
           </button>
@@ -171,7 +171,7 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
           <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2C59] dark:text-[#D4AF37] uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] dark:text-[#D4AF37] uppercase tracking-wider">
                   <BookOpen className="w-4 h-4" />
                   <span>Renungan Rohani Harian</span>
                 </span>
@@ -180,7 +180,7 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
                 </span>
               </div>
 
-              <h2 className="font-display text-lg lg:text-xl font-bold text-[#0F2C59] dark:text-white leading-snug">
+              <h2 className="font-display text-lg lg:text-xl font-bold text-[#C2410C] dark:text-white leading-snug">
                 {data.devotion.title}
               </h2>
 
@@ -189,7 +189,7 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
               </p>
 
               <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B1120] border border-slate-200 dark:border-slate-800 space-y-1.5">
-                <p className="text-xs font-bold text-[#0F2C59] dark:text-[#D4AF37]">
+                <p className="text-xs font-bold text-[#C2410C] dark:text-[#D4AF37]">
                   Refleksi Pribadi & Keluarga:
                 </p>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -202,7 +202,7 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
               <button
                 type="button"
                 onClick={handleShareDevotion}
-                className="min-h-[40px] px-4 rounded-xl bg-[#0F2C59]/10 hover:bg-[#0F2C59]/20 dark:bg-[#D4AF37]/20 dark:hover:bg-[#D4AF37]/30 text-[#0F2C59] dark:text-[#E5A93C] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="min-h-[40px] px-4 rounded-xl bg-[#C2410C]/10 hover:bg-[#C2410C]/20 dark:bg-[#D4AF37]/20 dark:hover:bg-[#D4AF37]/30 text-[#C2410C] dark:text-[#E5A93C] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>Bagikan Renungan</span>
@@ -222,25 +222,25 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
           <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2C59] dark:text-[#D4AF37] uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C2410C] dark:text-[#D4AF37] uppercase tracking-wider">
                   <HelpCircle className="w-4 h-4" />
                   <span>Kuis Alkitab Interaktif</span>
                 </span>
-                <span className="text-xs font-medium px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                <span className="text-xs font-medium px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-800">
                   {data.quiz.bibleReference}
                 </span>
               </div>
 
-              <h2 className="font-display text-base lg:text-lg font-bold text-[#0F2C59] dark:text-white leading-snug">
+              <h2 className="font-display text-base lg:text-lg font-bold text-[#C2410C] dark:text-white leading-snug">
                 {data.quiz.question}
               </h2>
 
               <div className="space-y-2.5 pt-2">
                 {data.quiz.options.map((opt, idx) => {
                   let btnStyle =
-                    'border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1E293B] text-slate-700 dark:text-slate-200 hover:border-[#0F2C59] dark:hover:border-[#D4AF37]';
+                    'border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1E293B] text-slate-700 dark:text-slate-200 hover:border-[#C2410C] dark:hover:border-[#D4AF37]';
                   if (selectedOption === idx) {
-                    btnStyle = 'border-[#0F2C59] bg-blue-50 dark:bg-blue-950/50 text-[#0F2C59] dark:text-blue-200 font-semibold';
+                    btnStyle = 'border-[#C2410C] bg-orange-50 dark:bg-orange-950/50 text-[#C2410C] dark:text-orange-200 font-semibold';
                   }
                   if (hasSubmitted) {
                     if (idx === data.quiz.correctAnswerIndex) {
@@ -310,7 +310,7 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
                   className={`w-full min-h-[44px] rounded-xl text-xs font-semibold text-white transition-colors cursor-pointer ${
                     selectedOption === null
                       ? 'bg-slate-300 dark:bg-slate-700 cursor-not-allowed'
-                      : 'bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                      : 'bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120]'
                   }`}
                 >
                   Kirim Jawaban
@@ -319,7 +319,7 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
                 <button
                   type="button"
                   onClick={fetchContent}
-                  className="w-full min-h-[44px] rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <RefreshCw className="w-4 h-4" />
                   <span>Pertanyaan Kuis Berikutnya</span>

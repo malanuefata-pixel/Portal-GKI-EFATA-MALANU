@@ -158,7 +158,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       <div className="max-w-md mx-auto py-6">
         <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#0F2C59] dark:text-[#E5A93C]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#C2410C] dark:text-[#E5A93C]">
               <ShieldCheck className="w-4 h-4" />
               <span>Akses Majelis & Pengurus Gereja</span>
             </div>
@@ -209,7 +209,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               type="submit"
-              className="w-full min-h-[46px] rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-sm font-semibold transition-colors cursor-pointer"
+              className="w-full min-h-[46px] rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:hover:bg-[#E5A93C] text-white dark:text-[#0B1120] text-sm font-semibold transition-colors cursor-pointer"
             >
               Masuk ke Dashboard
             </button>
@@ -481,7 +481,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Dashboard Header with Logout */}
-      <div className="rounded-2xl bg-[#0F2C59] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-[#C2410C] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-xs font-medium text-[#E5A93C]">
             Dashboard Pengurus GKI Efata Malanu · {currentUser.roleTitle}
@@ -537,7 +537,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 }}
                 className={`min-h-[44px] px-3 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                    ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
                     : 'bg-slate-50 dark:bg-[#0B1120] text-slate-700 dark:text-slate-200'
                 }`}
               >
@@ -562,7 +562,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onClick={() => setActiveTab(tab.id)}
                 className={`w-full min-h-[44px] px-3.5 rounded-xl text-sm font-semibold flex items-center gap-3 transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                    ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
                     : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
@@ -581,7 +581,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onSubmit={handleAddSchedule}
                 className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4"
               >
-                <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+                <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                   Tambah Jadwal Ibadah Baru
                 </h2>
 
@@ -738,7 +738,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                 <button
                   type="submit"
-                  className="min-h-[44px] px-5 rounded-xl bg-[#0F2C59] hover:bg-[#1B365D] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
+                  className="min-h-[44px] px-5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] dark:bg-[#D4AF37] dark:text-[#0B1120] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Simpan Jadwal ke Portal & Sheets</span>
@@ -773,7 +773,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="space-y-6">
               {/* Pengaturan PDF Warta & Header */}
               <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-                <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+                <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                   Pengaturan Edisi & Unduhan PDF Warta
                 </h2>
 
@@ -854,7 +854,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           : 'Tombol Unduh PDF Warta disembunyikan dari halaman Jemaat.'
                       );
                     }}
-                    className="w-5 h-5 accent-[#0F2C59]"
+                    className="w-5 h-5 accent-[#C2410C]"
                   />
                   <div>
                     <p className="text-sm font-semibold text-slate-900 dark:text-white">
@@ -872,7 +872,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onSubmit={handleAddAnnouncement}
                 className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4"
               >
-                <h3 className="font-display text-base font-bold text-[#0F2C59] dark:text-white">
+                <h3 className="font-display text-base font-bold text-[#C2410C] dark:text-white">
                   Tambah Pengumuman Mingguan
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -916,7 +916,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 />
                 <button
                   type="submit"
-                  className="min-h-[42px] px-4 rounded-xl bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] text-xs font-semibold cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120] text-xs font-semibold cursor-pointer"
                 >
                   Tambah Pengumuman
                 </button>
@@ -954,7 +954,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   onSubmit={handleAddBirthday}
                   className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-5 space-y-3"
                 >
-                  <h3 className="font-display text-base font-bold text-[#0F2C59] dark:text-white">
+                  <h3 className="font-display text-base font-bold text-[#C2410C] dark:text-white">
                     Tambah Daftar HUT Jemaat
                   </h3>
                   <input
@@ -994,7 +994,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   />
                   <button
                     type="submit"
-                    className="min-h-[40px] px-4 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold cursor-pointer"
+                    className="min-h-[40px] px-4 rounded-xl bg-[#C2410C] text-white text-xs font-semibold cursor-pointer"
                   >
                     Tambah HUT
                   </button>
@@ -1004,7 +1004,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   onSubmit={handleAddPrayer}
                   className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-5 space-y-3"
                 >
-                  <h3 className="font-display text-base font-bold text-[#0F2C59] dark:text-white">
+                  <h3 className="font-display text-base font-bold text-[#C2410C] dark:text-white">
                     Tambah Dukungan Doa Sakit / Duka
                   </h3>
                   <input
@@ -1041,7 +1041,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   />
                   <button
                     type="submit"
-                    className="min-h-[40px] px-4 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold cursor-pointer"
+                    className="min-h-[40px] px-4 rounded-xl bg-[#C2410C] text-white text-xs font-semibold cursor-pointer"
                   >
                     Tambah Dukungan Doa
                   </button>
@@ -1054,7 +1054,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {activeTab === 'liturgi' && (
             <div className="space-y-6">
               <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-                <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+                <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                   Informasi Utama Tata Ibadah Minggu
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1133,7 +1133,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onSubmit={handleAddLiturgyStep}
                 className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4"
               >
-                <h3 className="font-display text-base font-bold text-[#0F2C59] dark:text-white">
+                <h3 className="font-display text-base font-bold text-[#C2410C] dark:text-white">
                   Tambah Urutan Tata Ibadah
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1184,7 +1184,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 />
                 <button
                   type="submit"
-                  className="min-h-[42px] px-4 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl bg-[#C2410C] text-white text-xs font-semibold cursor-pointer"
                 >
                   Tambah Langkah Liturgi
                 </button>
@@ -1235,7 +1235,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onSubmit={handleAddGallery}
                 className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4"
               >
-                <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+                <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                   Tambah Foto Kegiatan (Google Drive)
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1281,7 +1281,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 />
                 <button
                   type="submit"
-                  className="min-h-[42px] px-4 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold cursor-pointer"
+                  className="min-h-[42px] px-4 rounded-xl bg-[#C2410C] text-white text-xs font-semibold cursor-pointer"
                 >
                   Simpan ke Galeri
                 </button>
@@ -1320,7 +1320,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* SUPERUSER ONLY: KEUANGAN */}
           {activeTab === 'keuangan' && isSuperUser && (
             <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-5">
-              <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                 Pengelolaan Laporan Keuangan (Eksklusif Super User)
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1442,7 +1442,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* SUPERUSER ONLY: STATISTIK */}
           {activeTab === 'statistik' && isSuperUser && (
             <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-5">
-              <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                 Pengaturan & Sinkronisasi Data Statistik Jemaat
               </h2>
 
@@ -1584,7 +1584,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               />
 
               <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-4">
-                <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+                <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                   Opsi Lanjutan: Google Apps Script Web App & Folder Drive
                 </h2>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -1635,7 +1635,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       );
                       notify('Konfigurasi sync disimpan dan dikirim ke Google Sheets.');
                     }}
-                    className="min-h-[42px] px-4 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
+                    className="min-h-[42px] px-4 rounded-xl bg-[#C2410C] text-white text-xs font-semibold flex items-center gap-2 cursor-pointer"
                   >
                     <Save className="w-4 h-4" />
                     <span>Simpan & Push ke Sheets</span>
@@ -1655,7 +1655,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
               <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-base font-bold text-[#0F2C59] dark:text-white">
+                  <h3 className="font-display text-base font-bold text-[#C2410C] dark:text-white">
                     Kode Google Apps Script (Code.gs)
                   </h3>
                   <button
@@ -1677,7 +1677,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* SUPERUSER ONLY: MANAJEMEN AKUN */}
           {activeTab === 'akun' && isSuperUser && (
             <div className="rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-6 space-y-5">
-              <h2 className="font-display text-lg font-bold text-[#0F2C59] dark:text-white">
+              <h2 className="font-display text-lg font-bold text-[#C2410C] dark:text-white">
                 Manajemen Akun & Reset Kata Sandi Admin
               </h2>
 
@@ -1725,7 +1725,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <button
                         type="button"
                         onClick={() => handleResetPassword(acc.username, acc.val)}
-                        className="min-h-[40px] px-3.5 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold whitespace-nowrap cursor-pointer"
+                        className="min-h-[40px] px-3.5 rounded-xl bg-[#C2410C] text-white text-xs font-semibold whitespace-nowrap cursor-pointer"
                       >
                         Atur Ulang
                       </button>

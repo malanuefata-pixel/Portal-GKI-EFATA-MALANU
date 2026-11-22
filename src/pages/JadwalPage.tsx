@@ -69,7 +69,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({ schedules }) => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2C59] dark:text-white">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#C2410C] dark:text-white">
             Jadwal Ibadah & Pelayanan Wilayah
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
@@ -77,7 +77,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({ schedules }) => {
           </p>
         </div>
         <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-          Menampilkan <strong className="font-mono-num text-[#0F2C59] dark:text-[#E5A93C]">{filtered.length}</strong> jadwal
+          Menampilkan <strong className="font-mono-num text-[#C2410C] dark:text-[#E5A93C]">{filtered.length}</strong> jadwal
         </span>
       </div>
 
@@ -86,14 +86,14 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({ schedules }) => {
         {/* Left Filter Panel */}
         <aside className="lg:col-span-4 rounded-2xl bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-800 p-5 space-y-5 lg:sticky lg:top-20">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#0F2C59] dark:text-white">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#C2410C] dark:text-white">
               <Filter className="w-4 h-4 text-[#D4AF37]" />
               <span>Filter Jadwal & Wilayah</span>
             </div>
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-semibold text-[#0F2C59] dark:text-[#E5A93C] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#C2410C] dark:text-[#E5A93C] hover:underline cursor-pointer"
             >
               Reset
             </button>
@@ -112,7 +112,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({ schedules }) => {
                   onClick={() => setSelectedCategory(cat)}
                   className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold text-left transition-colors cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                      ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >
@@ -136,7 +136,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({ schedules }) => {
                     onClick={() => setSelectedUnsur(u)}
                     className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                       selectedUnsur === u
-                        ? 'bg-[#0F2C59] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
+                        ? 'bg-[#C2410C] text-white dark:bg-[#D4AF37] dark:text-[#0B1120]'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                     }`}
                   >
@@ -228,7 +228,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({ schedules }) => {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-3 min-h-[40px] px-4 rounded-xl bg-[#0F2C59] text-white text-xs font-semibold cursor-pointer"
+                className="mt-3 min-h-[40px] px-4 rounded-xl bg-[#C2410C] text-white text-xs font-semibold cursor-pointer"
               >
                 Tampilkan Semua Jadwal
               </button>
@@ -247,7 +247,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({ schedules }) => {
                 >
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                      <span className="font-semibold text-[#0F2C59] dark:text-[#E5A93C]">
+                      <span className="font-semibold text-[#C2410C] dark:text-[#E5A93C]">
                         {item.category}
                         {item.unsur ? ` (${item.unsur})` : ''}
                       </span>
@@ -293,7 +293,7 @@ export const JadwalPage: React.FC<JadwalPageProps> = ({ schedules }) => {
                     href={mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F2C59]/8 hover:bg-[#0F2C59] text-[#0F2C59] hover:text-white dark:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37] dark:text-[#E5A93C] dark:hover:text-[#0B1120] text-xs font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                    className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#C2410C]/8 hover:bg-[#C2410C] text-[#C2410C] hover:text-white dark:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37] dark:text-[#E5A93C] dark:hover:text-[#0B1120] text-xs font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Petunjuk Arah (Google Maps)</span>
                     <ExternalLink className="w-3.5 h-3.5" />
