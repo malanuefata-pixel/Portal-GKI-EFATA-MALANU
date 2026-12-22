@@ -1,0 +1,40 @@
+{
+  "packageId": "id.my.efatamalanu.portal",
+  "host": "efatamalanu.my.id",
+  "name": "GKI Efata Malanu — Portal Jemaat",
+  "launcherName": "Efata Malanu",
+  "display": "standalone",
+  "themeColor": "#C2410C",
+  "themeColorDark": "#1A0F0A",
+  "navigationColor": "#FFF7ED",
+  "navigationColorDark": "#1A0F0A",
+  "navigationDividerColor": "#E5E7EB",
+  "navigationDividerColorDark": "#261810",
+  "backgroundColor": "#FFF7ED",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://efatamalanu.my.id/pwa-512x512.png",
+  "maskableIconUrl": "https://efatamalanu.my.id/pwa-maskable-512x512.png",
+  "monochromeIconUrl": "https://efatamalanu.my.id/pwa-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "efata-malanu"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://efatamalanu.my.id/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://efatamalanu.my.id/",
+  "minSdkVersion": 21,
+  "orientation": "portrait"
+}

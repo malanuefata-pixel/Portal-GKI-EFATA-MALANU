@@ -64,8 +64,8 @@ export const TopNavigation: React.FC<TopHeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 h-14 bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-      <div className="max-w-[1280px] mx-auto h-full px-4 lg:px-6 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 pt-safe bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+      <div className="max-w-[1280px] mx-auto h-14 px-4 lg:px-6 flex items-center justify-between gap-3">
         {/* Kiri: Hari, Tanggal, Bulan dan Tahun */}
         <time
           dateTime={now.toISOString().slice(0, 10)}

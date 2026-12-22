@@ -7,6 +7,7 @@ import {
   loadPortalState,
   loadThemePreference,
   pullStateFromGoogleSheets,
+  pullStateFromPortalServer,
   saveFontScale,
   savePortalState,
   saveThemePreference,
@@ -86,32 +87,67 @@ export default function App() {
     saveFontScale(fontScale);
   }, [fontScale]);
 
-  // Pull from Google Sheets on startup if configured
+  // Auto-pull latest data on startup: prefer CasaOS cached proxy (/api/portal-data),
+  // falling back to direct gasWebAppUrl configured in admin settings.
   useEffect(() => {
     const gasUrl = state.syncConfig.gasWebAppUrl;
-    if (!gasUrl) return;
     let cancelled = false;
-    pullStateFromGoogleSheets(gasUrl).then((res) => {
-      if (!cancelled && res.ok && res.data) {
-        setState((prev) => {
-          const next = {
-            ...prev,
-            ...res.data,
-            syncConfig: {
-              ...prev.syncConfig,
-              lastSyncedAt: new Date().toLocaleString('id-ID'),
-              lastSyncStatus: 'success' as const,
-              lastSyncMessage: res.message,
-            },
-          };
-          savePortalState(next);
-          return next;
-        });
+
+    const applySyncedData = (data: Partial<PortalState>, message: string) => {
+      if (cancelled) return;
+      setState((prev) => {
+        const next: PortalState = {
+          ...prev,
+          ...data,
+          syncConfig: {
+            ...prev.syncConfig,
+            lastSyncedAt: new Date().toLocaleString('id-ID'),
+            lastSyncStatus: 'success',
+            lastSyncMessage: message,
+          },
+        };
+        savePortalState(next);
+        return next;
+      });
+    };
+
+    (async () => {
+      const serverRes = await pullStateFromPortalServer(false);
+      if (cancelled) return;
+      if (serverRes.ok && serverRes.data) {
+        applySyncedData(serverRes.data, serverRes.message);
+        return;
       }
-    });
+      if (gasUrl) {
+        const directRes = await pullStateFromGoogleSheets(gasUrl);
+        if (!cancelled && directRes.ok && directRes.data) {
+          applySyncedData(directRes.data, directRes.message);
+        }
+      }
+    })();
+
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  // Android hardware Back button / browser history integration
+  useEffect(() => {
+    const initialState = window.history.state as { page?: PageId } | null;
+    if (!initialState?.page) {
+      window.history.replaceState({ page: 'beranda', modal: null }, '');
+    }
+
+    const handlePopState = (event: PopStateEvent) => {
+      const hist = event.state as { page?: PageId; modal?: 'about' | 'settings' | null } | null;
+      setShowAboutModal(hist?.modal === 'about');
+      setShowSettingsModal(hist?.modal === 'settings');
+      setActivePage(hist?.page || 'beranda');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   const syncOfflineHymns = useCallback(async (forceDownload = false) => {
@@ -144,9 +180,40 @@ export default function App() {
     [offlineHymns, state.hymns]
   );
 
-  const handleNavigate = useCallback((page: PageId) => {
-    setActivePage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleNavigate = useCallback(
+    (page: PageId) => {
+      setShowAboutModal(false);
+      setShowSettingsModal(false);
+      if (page !== activePage) {
+        if (page === 'beranda') {
+          window.history.pushState({ page: 'beranda', modal: null }, '');
+        } else {
+          window.history.pushState({ page, modal: null }, '');
+        }
+      }
+      setActivePage(page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activePage]
+  );
+
+  const openModalWithHistory = useCallback(
+    (modal: 'about' | 'settings') => {
+      window.history.pushState({ page: activePage, modal }, '');
+      if (modal === 'about') setShowAboutModal(true);
+      else setShowSettingsModal(true);
+    },
+    [activePage]
+  );
+
+  const closeModalWithHistory = useCallback((modal: 'about' | 'settings') => {
+    const currentHist = window.history.state as { modal?: string | null } | null;
+    if (currentHist?.modal === modal) {
+      window.history.back();
+      return;
+    }
+    if (modal === 'about') setShowAboutModal(false);
+    else setShowSettingsModal(false);
   }, []);
 
   const handleUpdateState = useCallback(
@@ -181,32 +248,46 @@ export default function App() {
 
   const handleRefresh = useCallback(async () => {
     setIsRefreshing(true);
-    const gasUrl = state.syncConfig.gasWebAppUrl;
-    if (gasUrl) {
-      const res = await pullStateFromGoogleSheets(gasUrl);
-      if (res.ok && res.data) {
-        setState((prev) => {
-          const next = {
-            ...prev,
-            ...res.data,
-            syncConfig: {
-              ...prev.syncConfig,
-              lastSyncedAt: new Date().toLocaleString('id-ID'),
-              lastSyncStatus: 'success' as const,
-              lastSyncMessage: res.message,
-            },
-          };
-          savePortalState(next);
-          return next;
-        });
-        showToast('Data terbaru berhasil disinkronkan.');
+    const applySynced = (data: Partial<PortalState>, message: string) => {
+      setState((prev) => {
+        const next: PortalState = {
+          ...prev,
+          ...data,
+          syncConfig: {
+            ...prev.syncConfig,
+            lastSyncedAt: new Date().toLocaleString('id-ID'),
+            lastSyncStatus: 'success',
+            lastSyncMessage: message,
+          },
+        };
+        savePortalState(next);
+        return next;
+      });
+    };
+
+    const serverRes = await pullStateFromPortalServer(true);
+    if (serverRes.ok && serverRes.data) {
+      applySynced(serverRes.data, serverRes.message);
+      showToast(
+        serverRes.stale
+          ? 'Data cache server dimuat (Google Sheets sedang sibuk).'
+          : 'Data terbaru berhasil disinkronkan dari server.'
+      );
+    } else {
+      const gasUrl = state.syncConfig.gasWebAppUrl;
+      if (gasUrl) {
+        const res = await pullStateFromGoogleSheets(gasUrl);
+        if (res.ok && res.data) {
+          applySynced(res.data, res.message);
+          showToast('Data terbaru berhasil disinkronkan.');
+        } else {
+          setState(loadPortalState());
+          showToast('Data lokal dimuat ulang.');
+        }
       } else {
         setState(loadPortalState());
-        showToast('Data lokal dimuat ulang.');
+        showToast('Data portal berhasil diperbarui.');
       }
-    } else {
-      setState(loadPortalState());
-      showToast('Data portal berhasil diperbarui.');
     }
     setTimeout(() => setIsRefreshing(false), 350);
   }, [state.syncConfig.gasWebAppUrl, showToast]);
@@ -407,19 +488,19 @@ export default function App() {
       </main>
 
       <FooterBar
-        onOpenAbout={() => setShowAboutModal(true)}
+        onOpenAbout={() => openModalWithHistory('about')}
         onRefresh={handleRefresh}
         isRefreshing={isRefreshing}
-        onOpenSettings={() => setShowSettingsModal(true)}
+        onOpenSettings={() => openModalWithHistory('settings')}
         onExit={handleExit}
         klasisName={state.profile.klasisName}
       />
 
       <BottomNavigation
-        onOpenAbout={() => setShowAboutModal(true)}
+        onOpenAbout={() => openModalWithHistory('about')}
         onRefresh={handleRefresh}
         isRefreshing={isRefreshing}
-        onOpenSettings={() => setShowSettingsModal(true)}
+        onOpenSettings={() => openModalWithHistory('settings')}
         onExit={handleExit}
       />
 
@@ -441,7 +522,7 @@ export default function App() {
               </div>
               <button
                 type="button"
-                onClick={() => setShowAboutModal(false)}
+                onClick={() => closeModalWithHistory('about')}
                 className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -494,7 +575,7 @@ export default function App() {
               </h2>
               <button
                 type="button"
-                onClick={() => setShowSettingsModal(false)}
+                onClick={() => closeModalWithHistory('settings')}
                 className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-4 h-4" />

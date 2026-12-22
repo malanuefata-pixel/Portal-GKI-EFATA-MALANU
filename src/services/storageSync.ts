@@ -151,6 +151,82 @@ export async function pushStateToGoogleSheets(
   }
 }
 
+function mapSheetDataToPortalState(rawData: Record<string, unknown>): Partial<PortalState> {
+  const mapped: Partial<PortalState> = {};
+  if (Array.isArray(rawData.Jadwal)) mapped.schedules = rawData.Jadwal as PortalState['schedules'];
+  if (rawData.Warta && typeof rawData.Warta === 'object') mapped.warta = rawData.Warta as PortalState['warta'];
+  if (rawData.Liturgi && typeof rawData.Liturgi === 'object') mapped.liturgy = rawData.Liturgi as PortalState['liturgy'];
+  if (rawData.Keuangan && typeof rawData.Keuangan === 'object') mapped.finance = rawData.Keuangan as PortalState['finance'];
+  if (rawData.Statistik && typeof rawData.Statistik === 'object') mapped.statistics = rawData.Statistik as PortalState['statistics'];
+  if (Array.isArray(rawData.Galeri)) mapped.gallery = rawData.Galeri as PortalState['gallery'];
+  return mapped;
+}
+
+export async function pullStateFromPortalServer(
+  forceRefresh = false
+): Promise<{
+  ok: boolean;
+  configured: boolean;
+  data?: Partial<PortalState>;
+  stale?: boolean;
+  message: string;
+}> {
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    return {
+      ok: false,
+      configured: false,
+      message: 'Perangkat sedang offline. Menampilkan data tersimpan di HP.',
+    };
+  }
+
+  try {
+    const endpoint = forceRefresh ? '/api/portal-data?refresh=1' : '/api/portal-data';
+    const res = await fetch(endpoint, { method: 'GET' });
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return {
+        ok: false,
+        configured: false,
+        message: 'Endpoint sinkronisasi server tidak tersedia.',
+      };
+    }
+
+    const json = (await res.json()) as {
+      ok?: boolean;
+      configured?: boolean;
+      stale?: boolean;
+      data?: Record<string, unknown> | null;
+      message?: string;
+    };
+
+    if (!json.configured || !json.data) {
+      return {
+        ok: false,
+        configured: Boolean(json.configured),
+        message: json.message || 'URL Google Apps Script belum dipasang di .env server.',
+      };
+    }
+
+    return {
+      ok: true,
+      configured: true,
+      stale: Boolean(json.stale),
+      data: mapSheetDataToPortalState(json.data),
+      message:
+        json.message ||
+        (json.stale
+          ? 'Menampilkan cache server terbaru sementara Google Sheets sibuk.'
+          : 'Data terbaru berhasil ditarik dari server gereja.'),
+    };
+  } catch {
+    return {
+      ok: false,
+      configured: false,
+      message: 'Gagal menghubungi server sinkronisasi. Menggunakan data lokal.',
+    };
+  }
+}
+
 export async function pullStateFromGoogleSheets(
   gasUrl: string
 ): Promise<{ ok: boolean; data?: Partial<PortalState>; message: string }> {
@@ -168,15 +244,11 @@ export async function pullStateFromGoogleSheets(
     if (!json?.data) {
       return { ok: false, message: 'Format respons Google Sheets tidak valid.' };
     }
-    const mapped: Partial<PortalState> = {};
-    if (Array.isArray(json.data.Jadwal)) mapped.schedules = json.data.Jadwal as PortalState['schedules'];
-    if (json.data.Warta) mapped.warta = json.data.Warta as PortalState['warta'];
-    if (json.data.Liturgi) mapped.liturgy = json.data.Liturgi as PortalState['liturgy'];
-    if (json.data.Keuangan) mapped.finance = json.data.Keuangan as PortalState['finance'];
-    if (json.data.Statistik) mapped.statistics = json.data.Statistik as PortalState['statistics'];
-    if (Array.isArray(json.data.Galeri)) mapped.gallery = json.data.Galeri as PortalState['gallery'];
-
-    return { ok: true, data: mapped, message: 'Data terbaru berhasil ditarik dari Google Sheets.' };
+    return {
+      ok: true,
+      data: mapSheetDataToPortalState(json.data),
+      message: 'Data terbaru berhasil ditarik dari Google Sheets.',
+    };
   } catch (err) {
     return {
       ok: false,
@@ -188,13 +260,17 @@ export async function pullStateFromGoogleSheets(
 }
 
 export const GOOGLE_APPS_SCRIPT_TEMPLATE = `// Google Apps Script Web App untuk GKI EFATA MALANU
-// Tab Spreadsheet yang dibutuhkan: Jadwal, Warta, Liturgi, Keuangan, Statistik, Galeri, Users
+// Tab Spreadsheet yang didukung: Jadwal, Warta, Liturgi, Keuangan, Statistik, Galeri
+// Keamanan (Disarankan): Tambahkan Script Property "WRITE_TOKEN" di:
+// Project Settings -> Script Properties -> Add script property (Name: WRITE_TOKEN)
+// agar hanya permintaan resmi yang bisa menulis data via doPost.
+
+var READ_TABS = ['Jadwal', 'Warta', 'Liturgi', 'Keuangan', 'Statistik', 'Galeri'];
 
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var tabs = ['Jadwal', 'Warta', 'Liturgi', 'Keuangan', 'Statistik', 'Galeri'];
   var result = {};
-  tabs.forEach(function(name) {
+  READ_TABS.forEach(function(name) {
     var sheet = ss.getSheetByName(name);
     if (sheet && sheet.getLastRow() >= 2) {
       var raw = sheet.getRange(2, 2).getValue();
@@ -207,16 +283,23 @@ function doGet(e) {
 }
 
 function doPost(e) {
-  var payload = JSON.parse(e.postData.contents);
+  var payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+  var expectedToken = PropertiesService.getScriptProperties().getProperty('WRITE_TOKEN');
+  if (expectedToken && payload.writeToken !== expectedToken) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: 'Unauthorized' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var data = payload.data || {};
   Object.keys(data).forEach(function(tabName) {
+    if (READ_TABS.indexOf(tabName) === -1) return;
     var sheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
     sheet.clearContents();
     sheet.getRange(1, 1, 1, 2).setValues([['UpdatedAt', 'JSON_Payload']]);
-    sheet.getRange(2, 1, 1, 2).setValues([[payload.updatedAt, JSON.stringify(data[tabName])]]);
+    sheet.getRange(2, 1, 1, 2).setValues([[payload.updatedAt || new Date().toISOString(), JSON.stringify(data[tabName])]]);
   });
   return ContentService
-    .createTextOutput(JSON.stringify({ ok: true, updatedAt: payload.updatedAt }))
+    .createTextOutput(JSON.stringify({ ok: true, updatedAt: payload.updatedAt || new Date().toISOString() }))
     .setMimeType(ContentService.MimeType.JSON);
 }`;

@@ -1,9 +1,44 @@
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
 import dotenv from 'dotenv';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const isProduction = process.env.NODE_ENV === 'production';
+const CACHE_TTL_MS = Math.max(
+  15_000,
+  Number.parseInt(process.env.PORTAL_CACHE_TTL_MS || '300000', 10) || 300_000
+);
+const FORCE_REFRESH_COOLDOWN_MS = 15_000;
+const ALLOWED_GAS_HOSTS = new Set(['script.google.com', 'script.googleusercontent.com']);
+
+interface PortalCacheEntry {
+  data: Record<string, unknown>;
+  fetchedAt: number;
+}
+
+let portalCache: PortalCacheEntry | null = null;
+let lastAttemptAt = 0;
+
+function getValidatedGasUrl(): string | null {
+  const raw = (process.env.GOOGLE_APPS_SCRIPT_URL || '').trim();
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== 'https:') return null;
+    if (!ALLOWED_GAS_HOSTS.has(parsed.hostname.toLowerCase())) return null;
+    parsed.searchParams.set('action', 'pull');
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
 
 const FALLBACK_BANK = [
   {
@@ -58,23 +93,139 @@ const FALLBACK_BANK = [
   },
 ];
 
+function getDailyFallback() {
+  const dayOfYear = Math.floor(
+    (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
+  );
+  return FALLBACK_BANK[dayOfYear % FALLBACK_BANK.length];
+}
+
+function getDistDir(): string {
+  const adjacent = path.resolve(__dirname, 'dist');
+  if (fs.existsSync(adjacent)) return adjacent;
+  return path.resolve(__dirname, '..', 'dist');
+}
+
 async function startServer() {
   const app = express();
-  app.use(express.json());
+  app.disable('x-powered-by');
+  app.use(express.json({ limit: '1mb' }));
 
-  const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
+  const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const ai = geminiApiKey
+    ? new GoogleGenAI({
+        apiKey: geminiApiKey,
+        httpOptions: {
+          headers: {
+            'User-Agent': 'aistudio-build',
+          },
+        },
+      })
+    : null;
+
+  app.get('/api/health', (_req, res) => {
+    res.json({
+      ok: true,
+      mode: isProduction ? 'production' : 'development',
+      gasConfigured: Boolean(getValidatedGasUrl()),
+      geminiConfigured: Boolean(ai),
+      cacheAgeMs: portalCache ? Date.now() - portalCache.fetchedAt : null,
+    });
+  });
+
+  // Read-only cached proxy for church data from Google Apps Script Web App.
+  app.get('/api/portal-data', async (req, res) => {
+    const gasUrl = getValidatedGasUrl();
+    if (!gasUrl) {
+      return res.json({
+        ok: true,
+        configured: false,
+        data: null,
+        message: 'URL Google Apps Script belum dipasang di .env server.',
+      });
+    }
+
+    const now = Date.now();
+    const forceRefresh = req.query.refresh === '1';
+    const isFresh = portalCache && now - portalCache.fetchedAt < CACHE_TTL_MS;
+    const isCooldownActive = now - lastAttemptAt < FORCE_REFRESH_COOLDOWN_MS;
+
+    if (portalCache && (isFresh || (forceRefresh && isCooldownActive))) {
+      return res.json({
+        ok: true,
+        configured: true,
+        cached: true,
+        data: portalCache.data,
+        updatedAt: new Date(portalCache.fetchedAt).toISOString(),
+        message: 'Data dimuat dari cache server gereja.',
+      });
+    }
+
+    lastAttemptAt = now;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
+
+    try {
+      const upstream = await fetch(gasUrl, {
+        method: 'GET',
+        signal: controller.signal,
+        headers: { Accept: 'application/json' },
+      });
+      if (!upstream.ok) {
+        throw new Error(`HTTP ${upstream.status}`);
+      }
+      const json = (await upstream.json()) as { ok?: boolean; data?: Record<string, unknown> };
+      if (!json?.data || typeof json.data !== 'object') {
+        throw new Error('Format JSON Google Apps Script tidak sesuai');
+      }
+      portalCache = {
+        data: json.data,
+        fetchedAt: Date.now(),
+      };
+      return res.json({
+        ok: true,
+        configured: true,
+        cached: false,
+        data: portalCache.data,
+        updatedAt: new Date(portalCache.fetchedAt).toISOString(),
+        message: 'Data terbaru berhasil ditarik dari Google Sheets.',
+      });
+    } catch (err) {
+      console.warn(
+        'Google Sheets pull failed:',
+        err instanceof Error ? err.message : 'Unknown error'
+      );
+      if (portalCache) {
+        return res.json({
+          ok: true,
+          configured: true,
+          cached: true,
+          stale: true,
+          data: portalCache.data,
+          updatedAt: new Date(portalCache.fetchedAt).toISOString(),
+          message: 'Menampilkan cache server terbaru karena Google Sheets sedang sibuk.',
+        });
+      }
+      return res.status(502).json({
+        ok: false,
+        configured: true,
+        data: null,
+        message: 'Gagal menghubungi Google Apps Script saat ini.',
+      });
+    } finally {
+      clearTimeout(timer);
+    }
   });
 
   app.post('/api/gemini/quiz-devotion', async (req, res) => {
     try {
+      if (!ai) {
+        return res.json({ ok: true, data: getDailyFallback() });
+      }
+
+      const rawPrompt = typeof req.body?.prompt === 'string' ? req.body.prompt.trim() : '';
       const prompt =
-        req.body.prompt ||
+        rawPrompt.slice(0, 800) ||
         'Berikan Kuis Alkitab interaktif harian (pilihan ganda 4 opsi) dan Renungan Rohani singkat yang mendalam untuk warga jemaat GKI di Tanah Papua dalam bahasa Indonesia yang ramah, hangat, dan teologis.';
 
       let responseText = '';
@@ -125,14 +276,10 @@ async function startServer() {
           },
         });
         responseText = response.text || '';
-      } catch (aiErr: any) {
-        console.warn('Gemini primary call failed (using fallback bank):', aiErr?.message);
-        // Fallback to rotating item from FALLBACK_BANK based on day of year
-        const dayOfYear = Math.floor(
-          (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
-        );
-        const fallbackItem = FALLBACK_BANK[dayOfYear % FALLBACK_BANK.length];
-        return res.json({ ok: true, data: fallbackItem });
+      } catch (aiErr: unknown) {
+        const message = aiErr instanceof Error ? aiErr.message : 'Unknown error';
+        console.warn('Gemini primary call failed (using fallback bank):', message);
+        return res.json({ ok: true, data: getDailyFallback() });
       }
 
       const data = JSON.parse(responseText || '{}');
@@ -140,59 +287,111 @@ async function startServer() {
         throw new Error('Invalid JSON structure from model');
       }
       res.json({ ok: true, data });
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Gemini Quiz API error:', error);
-      const dayOfYear = Math.floor(
-        (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
-      );
-      const fallbackItem = FALLBACK_BANK[dayOfYear % FALLBACK_BANK.length];
-      res.json({ ok: true, data: fallbackItem });
+      res.json({ ok: true, data: getDailyFallback() });
     }
   });
 
-  const vite = await createViteServer({
-    server: {
-      middlewareMode: true,
-      hmr: false,
-      ws: false,
-    },
+  // Dynamic Digital Asset Links JSON for Android TWA when fingerprint is provided via .env
+  app.get('/.well-known/assetlinks.json', (_req, res, next) => {
+    const fingerprints = (process.env.ANDROID_SHA256_CERT_FINGERPRINT || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    if (fingerprints.length === 0) {
+      return next();
+    }
+
+    const packageName =
+      (process.env.ANDROID_PACKAGE_NAME || 'id.my.efatamalanu.portal').trim() ||
+      'id.my.efatamalanu.portal';
+
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    return res.json([
+      {
+        relation: ['delegate_permission/common.handle_all_urls'],
+        target: {
+          namespace: 'android_app',
+          package_name: packageName,
+          sha256_cert_fingerprints: fingerprints,
+        },
+      },
+    ]);
   });
 
-  // In Vite 8, @vite/client still calls transport.connect() in middlewareMode
-  // even when hmr/ws are false, which throws "WebSocket closed without opened."
-  // Keep all style/overlay exports intact while skipping the WS handshake.
-  app.get('/@vite/client', async (_req, res, next) => {
-    try {
-      const transformed = await vite.transformRequest('/@vite/client');
-      if (!transformed?.code) {
-        return next();
+  if (isProduction) {
+    const distDir = getDistDir();
+
+    app.use('/api', (_req, res) => {
+      res.status(404).json({ ok: false, error: 'Endpoint tidak ditemukan.' });
+    });
+
+    app.use(
+      express.static(distDir, {
+        index: 'index.html',
+        dotfiles: 'allow',
+        maxAge: '1h',
+      })
+    );
+
+    app.get('/.well-known/*', (_req, res) => {
+      res.status(404).json({ ok: false, error: 'File .well-known tidak ditemukan.' });
+    });
+
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  } else {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        ws: false,
+      },
+    });
+
+    // In Vite 8, @vite/client still calls transport.connect() in middlewareMode
+    // even when hmr/ws are false, which throws "WebSocket closed without opened."
+    // Keep all style/overlay exports intact while skipping the WS handshake.
+    app.get('/@vite/client', async (_req, res, next) => {
+      try {
+        const transformed = await vite.transformRequest('/@vite/client');
+        if (!transformed?.code) {
+          return next();
+        }
+        const patched = transformed.code
+          .replace(
+            'transport.connect(createHMRHandler(handleMessage));',
+            '/* WebSocket disabled in middleware mode */'
+          )
+          .replace(
+            'else throw new SendBeforeConnectError("send was called before connect");',
+            'else return;'
+          )
+          .replace(
+            'else throw new SendBeforeConnectError("invoke was called before connect");',
+            'else return;'
+          );
+        res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        res.send(patched);
+      } catch {
+        next();
       }
-      const patched = transformed.code
-        .replace(
-          'transport.connect(createHMRHandler(handleMessage));',
-          '/* WebSocket disabled in middleware mode */'
-        )
-        .replace(
-          'else throw new SendBeforeConnectError("send was called before connect");',
-          'else return;'
-        )
-        .replace(
-          'else throw new SendBeforeConnectError("invoke was called before connect");',
-          'else return;'
-        );
-      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
-      res.setHeader('Cache-Control', 'no-store');
-      res.send(patched);
-    } catch {
-      next();
-    }
-  });
+    });
 
-  app.use(vite.middlewares);
+    app.use(vite.middlewares);
+  }
 
-  const port = process.env.PORT || 3000;
-  app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
+  const port = Number.parseInt(process.env.PORT || '3000', 10) || 3000;
+  app.listen(port, '0.0.0.0', () => {
+    console.log(
+      `GKI Efata Malanu server running on port ${port} (${isProduction ? 'production' : 'development'})`
+    );
   });
 }
 

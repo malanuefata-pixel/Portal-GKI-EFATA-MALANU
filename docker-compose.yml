@@ -1,0 +1,65 @@
+name: gki-efata-portal
+
+services:
+  gki-efata-portal:
+    container_name: gki-efata-portal
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "8090"
+        protocol: tcp
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+    mem_limit: 512m
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    x-casaos:
+      ports:
+        - container: "3000"
+          description:
+            en_us: Web Portal & API Port
+      envs:
+        - container: GOOGLE_APPS_SCRIPT_URL
+          description:
+            en_us: URL Web App Google Apps Script (auto-pull jemaat)
+        - container: GEMINI_API_KEY
+          description:
+            en_us: API Key Gemini untuk Kuis & Renungan (opsional)
+        - container: ANDROID_SHA256_CERT_FINGERPRINT
+          description:
+            en_us: SHA-256 fingerprint keystore Android TWA (opsional)
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: gki-efata-portal
+  category: Utilities
+  author: GKI Efata Malanu
+  developer: GKI Efata Malanu
+  icon: https://efatamalanu.my.id/pwa-192x192.png
+  tagline:
+    en_us: Portal Jemaat GKI Efata Malanu (PWA/TWA + Google Sheets)
+  title:
+    en_us: GKI Efata Portal
+  description:
+    en_us: Portal informasi ibadah, liturgi, kidung pujian, Alkitab, dan layanan Jemaat GKI Efata Malanu dengan sinkronisasi Google Sheets dan cache server.
+  port_map: "8090"
+  scheme: http
+  index: /
