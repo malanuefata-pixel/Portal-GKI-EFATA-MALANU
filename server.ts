@@ -154,8 +154,40 @@ async function startServer() {
     server: {
       middlewareMode: true,
       hmr: false,
+      ws: false,
     },
   });
+
+  // In Vite 8, @vite/client still calls transport.connect() in middlewareMode
+  // even when hmr/ws are false, which throws "WebSocket closed without opened."
+  // Keep all style/overlay exports intact while skipping the WS handshake.
+  app.get('/@vite/client', async (_req, res, next) => {
+    try {
+      const transformed = await vite.transformRequest('/@vite/client');
+      if (!transformed?.code) {
+        return next();
+      }
+      const patched = transformed.code
+        .replace(
+          'transport.connect(createHMRHandler(handleMessage));',
+          '/* WebSocket disabled in middleware mode */'
+        )
+        .replace(
+          'else throw new SendBeforeConnectError("send was called before connect");',
+          'else return;'
+        )
+        .replace(
+          'else throw new SendBeforeConnectError("invoke was called before connect");',
+          'else return;'
+        );
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store');
+      res.send(patched);
+    } catch {
+      next();
+    }
+  });
+
   app.use(vite.middlewares);
 
   const port = process.env.PORT || 3000;
