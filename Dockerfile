@@ -1,20 +1,21 @@
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 
 COPY package.json ./
-RUN npm install --legacy-peer-deps
+RUN npm install --legacy-peer-deps --ignore-scripts
 
 COPY . .
 RUN npm run build
-RUN npx esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/server.js
+RUN node --input-type=module -e "import * as esbuild from 'esbuild'; await esbuild.build({ entryPoints: ['server.ts'], bundle: true, platform: 'node', format: 'esm', packages: 'external', outfile: 'dist-server/server.js' });"
+RUN node --input-type=module -e "import fs from 'node:fs'; const p = JSON.parse(fs.readFileSync('./package.json', 'utf8')); fs.writeFileSync('/app/runner-package.json', JSON.stringify({ name: p.name, version: p.version, private: true, type: 'module', dependencies: { express: p.dependencies.express, '@google/genai': p.dependencies['@google/genai'], dotenv: p.dependencies.dotenv } }, null, 2));"
 
-FROM node:22-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 
-COPY package.json ./
-RUN npm install --omit=dev --legacy-peer-deps && npm cache clean --force
+COPY --from=builder /app/runner-package.json ./package.json
+RUN npm install --omit=dev --ignore-scripts && npm cache clean --force
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/dist-server ./dist-server
