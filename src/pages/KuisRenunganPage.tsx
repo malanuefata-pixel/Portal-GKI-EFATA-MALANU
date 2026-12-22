@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Sparkles,
   CheckCircle2,
@@ -31,12 +31,69 @@ interface KuisRenunganPageProps {
   onChangeFontScale: (scale: number) => void;
 }
 
+const LOCAL_FALLBACK_BANK: QuizDevotionData[] = [
+  {
+    devotion: {
+      title: 'Kekuatan di Tengah Badai Kehidupan',
+      scripture: 'Markus 4:39',
+      content:
+        'Ia bangun, menghardik angin itu dan berkata kepada danau itu: "Diam! Tenanglah!" Lalu angin itu reda dan danau itu menjadi teduh sekali. Yesus menyertai perahu kehidupan kita. Apapun badai pergumulan—baik ekonomi, kesehatan, maupun keluarga—Tuhan berkuasa mendatangkan ketenangan.',
+      reflection: 'Sudahkah kita menyerahkan kekuatiran kita kepada Tuhan dalam doa hari ini?',
+    },
+    quiz: {
+      question: 'Siapakah yang menenangkan badai di Danau Galilea bersama para murid?',
+      options: ['Musa', 'Yesus Kristus', 'Elia', 'Daud'],
+      correctAnswerIndex: 1,
+      explanation:
+        'Yesus Kristus menunjukkan kuasa-Nya atas alam semesta dengan menghardik angin dan danau hingga tenang.',
+      bibleReference: 'Markus 4:39',
+    },
+  },
+  {
+    devotion: {
+      title: 'Kasih yang Menyatukan dan Mengampuni',
+      scripture: 'Kolose 3:14',
+      content:
+        'Dan di atas semuanya itu: kenakanlah kasih, sebagai pengikat yang mempersatukan. Sebagai jemaat GKI Efata Malanu, kasih Kristus adalah dasar persekutuan kita dalam melayani sesama di Klasis Sorong.',
+      reflection: 'Bagaimana kita dapat menunjukkan kasih kepada sesama anggota jemaat minggu ini?',
+    },
+    quiz: {
+      question: 'Menurut Surat Kolose 3:14, apakah pengikat yang mempersatukan orang percaya?',
+      options: ['Kekayaan', 'Kasih', 'Kecerdasan', 'Kekuasaan'],
+      correctAnswerIndex: 1,
+      explanation:
+        'Kasih adalah pengikat utama yang menyatukan tubuh Kristus dalam ikatan kesempurnaan.',
+      bibleReference: 'Kolose 3:14',
+    },
+  },
+  {
+    devotion: {
+      title: 'Harapan Baru di Setiap Pagi',
+      scripture: 'Ratapan 3:22–23',
+      content:
+        'Tak berkesudahan kasih setia TUHAN, tak habis-habisnya rahmat-Nya, selalu baru tiap pagi; besar kesetiaan-Mu! Setiap hari baru mengingatkan kita akan kesetiaan Allah yang tak pernah gagal.',
+      reflection: 'Sebutkan satu berkat baru yang Anda syukuri hari ini.',
+    },
+    quiz: {
+      question: 'Berapa sering rahmat dan kasih setia Tuhan diperbaharui bagi umat-Nya?',
+      options: ['Setiap tahun', 'Setiap bulan', 'Tiap pagi', 'Setiap hari sabat'],
+      correctAnswerIndex: 2,
+      explanation: 'Rahmat Tuhan selalu baru tiap pagi, membuktikan kesetiaan-Nya yang besar.',
+      bibleReference: 'Ratapan 3:23',
+    },
+  },
+];
+
 export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganPageProps) {
   const [data, setData] = useState<QuizDevotionData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [hasSubmitted, setHasSubmitted] = useState<boolean>(false);
+  const fallbackIdxRef = useRef<number>(
+    Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000) %
+      LOCAL_FALLBACK_BANK.length
+  );
   const [score, setScore] = useState<number>(() => {
     return parseInt(localStorage.getItem('gki_quiz_score') || '0', 10);
   });
@@ -58,14 +115,20 @@ export function KuisRenunganPage({ fontScale, onChangeFontScale }: KuisRenunganP
             'Berikan Kuis Alkitab interaktif harian (pilihan ganda 4 opsi) dan Renungan Rohani singkat yang mendalam untuk warga jemaat GKI di Tanah Papua dalam bahasa Indonesia yang ramah, hangat, dan teologis.',
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        throw new Error('Static fallback');
+      }
       const json = await res.json();
       if (json.ok && json.data) {
         setData(json.data);
       } else {
-        setError(json.error || 'Gagal memuat konten.');
+        throw new Error('Fallback needed');
       }
-    } catch (err: any) {
-      setError(err.message || 'Kesalahan jaringan saat menghubungkan ke Google Gemini.');
+    } catch {
+      const currentIdx = fallbackIdxRef.current;
+      fallbackIdxRef.current = (currentIdx + 1) % LOCAL_FALLBACK_BANK.length;
+      setData(LOCAL_FALLBACK_BANK[currentIdx]);
     } finally {
       setLoading(false);
     }
